@@ -1,21 +1,19 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Companies list and detail (3.5) are built and **waiting for the user's review** before News (3.6) starts._
+_Last updated: 29 Nov 2026. News (3.6) is built and **waiting for the user's review** before NLP quality (3.7) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings.
-- ✅ **3.5 Companies** is built and checked at 1280px and 820px, dark and light, for COMI, ETEL and GBCO (no English name, as of Feb 2022): no console errors or overflow, and lint, typecheck and build pass.
-  - **`/companies`:** all 104 news-covered companies (they equal the universe) in a sortable TanStack v9 grid. Default sort is by coverage; Arabic-aware search; a "only EGX100 members at as-of" filter; rank and sentiment at as-of ("—" when not a member).
-  - **`/companies/[ticker]`:** everything is clipped to the as-of session (prices, sentiment, events, rank history, articles, coverage and snapshot facts). Panels:
-    - Price with a strip of real news volume per session (lightweight-charts v5, re-themed on toggle, hover lists headlines).
-    - Snapshot: rank, Δ, PASS count, sentiment avg/trend/shock, monthly coverage.
-    - Sentiment dynamics: avg and trend lines, with shock bars in a separate chart (different scale, no dual axis), gaps kept.
-    - Rank history: step lines, inverted, portfolio band.
-    - Event timeline: SVG lanes, ▲/▼/◆, horizon tails.
-    - Articles: the latest 25 with match-level chip, route chip and sentiment, linking on to `/news?company=`.
-  - A branded not-found for unknown tickers. With streaming the HTTP status stays 200; the content is the not-found view.
-  - **Deviation from the spec:** the per-session news dots became a count strip under the price. Heavily covered names (COMI has news on most sessions) turned the dots into a solid band.
-- ⏭ **Next: wait for review feedback**, then 3.6 News: server-side filters in the URL (`?q=&source=&company=&from=&to=&route=&sentiment=&event=`), RTL, 50 per page. Company pages already link to `/news?company=TICKER`.
+- ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies.
+- ✅ **3.6 News** is built and checked at 1280px and 820px, dark and light, with filters, no results and junk params: no console errors or overflow, and lint, typecheck and build pass.
+  - **Filters:** all in the URL (`q, source, company, tagged, from, to, sentiment, event, route, page`), validated on the server (unknown values are ignored), and applied server-side by `searchArticles`, 50 per page. The client never gets the index.
+  - **Rail layout:** a left filter rail at ≥ 1280px, a top grid below that. Selects apply on change and search applies on Enter. The company control is a cmdk combobox. There are removable active-filter chips and numbered pagination.
+  - **Feed row:**
+    - source, Cairo publish time and the session it affects;
+    - Arabic title (RTL, 16/28) and a 2-line excerpt, with an "Open source" link (rule 7: never the body);
+    - per-company chips: ticker, sentiment for PASS or "—" otherwise, and route; unverified links get a dashed border;
+    - event chips, and "No company tag" for untagged articles.
+  - **Point-in-time cap:** articles published **before** the as-of date. Every listed article's session is ≤ as-of and the total is exact; "To" can't exceed the cap.
+- ⏭ **Next: wait for review feedback**, then 3.7 NLP quality (gauge rows with pass-condition markers, Qwen per-field table, reliability diagram, risk–coverage with a draggable τ, G1–G8 gate bars, route distribution). Data: `getNlpQuality()`.
 - New shared pieces:
   - `components/data/route-chip.tsx`
   - `components/data/segmented-links.tsx` (URL-param segmented control)
@@ -36,7 +34,7 @@ _Last updated: 29 Nov 2026. Companies list and detail (3.5) are built and **wait
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.5 done (Model comparison, Explainability, Overview, Rankings, Companies); 3.6–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.6 done (Model comparison, Explainability, Overview, Rankings, Companies, News); 3.7–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
