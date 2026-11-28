@@ -1,6 +1,11 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. NLP quality (3.7) is built and **waiting for the user's review** before Data & universe (3.8) starts._
+_Last updated: 29 Nov 2026. **Paused by the user** after 3.7 NLP quality. No server is running._
+
+## 🔎 Review status (read first when resuming)
+- **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
+- 3.2–3.7 (Explainability, Overview, Rankings, Companies, News, NLP quality) were each built after the user said "next". No feedback on them is recorded, so treat them as unreviewed too.
+- To resume: `npm run build && npx next start -p 3100`, then open http://localhost:3100/model-comparison with the user.
 
 ## ⏸ Where I stopped (resume here)
 - ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies, 3.6 News.
@@ -13,7 +18,7 @@ _Last updated: 29 Nov 2026. NLP quality (3.7) is built and **waiting for the use
   - **Risk–coverage:** a τ range slider (the keyboard path for "draggable τ") plus click-to-select, with a live readout. It is labelled as the **G6 confidence gate only**, so its precision (0.787 at τ 0.6) doesn't look like it contradicts the full-PASS-route gauge (0.874).
   - **G1–G8 gate bars:** zero baseline, weakest gate in the warn colour.
   - **Routes:** a segmented 100% bar plus monthly stacked columns, with route icons in the legend.
-- ⏭ **Next: wait for review feedback**, then 3.8 Data & universe: a membership timeline (`getUniverse()`), security-master stats as stated figures, a REAL coverage heatmap (`getCoverage()`, zero months blank), and REAL data-quality flags (`getDataQuality()`).
+- ⏭ **Next:** first get the user's review of Model comparison (and the other built pages), then 3.8 Data & universe: a membership timeline (`getUniverse()`), security-master stats as stated figures, a REAL coverage heatmap (`getCoverage()`, zero months blank), and REAL data-quality flags (`getDataQuality()`).
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
