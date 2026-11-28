@@ -1,6 +1,22 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 28 Nov 2026 (paused mid Phase 2, at the visual-verification step)._
+_Last updated: 28 Nov 2026 (paused again for a reboot, still at the Phase 2 visual-verification step)._
+
+## ⏸ Where I stopped (resume here)
+- ✅ `npm run lint` is clean. ✅ `npm run build` passes: 15 routes, all prerendered static.
+- ✅ Chromium for Node Playwright is installed (`npx playwright install chromium`, at `%LOCALAPPDATA%\ms-playwright`).
+- ✅ Screenshot helper is in `scripts/screenshot.mjs`. It captures 1280px and 820px (tablet) widths, dark and light, logs console errors and horizontal overflow, and optionally opens the Ctrl+K palette.
+  - Run: `npm run build && npx next start -p 3100`, then in Git Bash:
+    `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs / shell --palette` (add `--full` for full-page captures).
+  - `MSYS_NO_PATHCONV=1` is required in Git Bash, which otherwise rewrites `/` into a Windows path.
+- ❌ **No shell screenshots taken yet.** The first capture was interrupted by the reboot. Next: run the command above, review the sidebar, top bar, footer logo switch and palette, then fix.
+- Then Phase 3.1, Model comparison. Nothing is written yet; the page is still the `ComingSoon` placeholder. The dataviz skill has been read, and its rules apply:
+  - legend + direct end labels;
+  - 2px lines, bars ≤ 24px with 4px rounded ends;
+  - solid hairline grid, no dual axes;
+  - a table view per chart.
+
+  Data comes from `getBacktest(period, model, k)` and `getRankMovers(asOf, model, k)` in `lib/data/index.ts`. Recharts is 3.11.2.
 
 ## Status at a glance
 
