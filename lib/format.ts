@@ -103,3 +103,11 @@ export function polarity(x: Num, epsilon = 1e-9): Polarity {
   if (x < -epsilon) return "neg";
   return "zero";
 }
+
+/**
+ * A 95% interval with the unit written once: ci(lo, hi, v => num(v, 1, true), "pp") → "−0.4 to +4.6 pp".
+ */
+export function ciRange(lo: Num, hi: Num, fmt: (x: number) => string, unit = ""): string {
+  if (lo == null || hi == null) return DASH;
+  return `${fmt(lo)} to ${fmt(hi)}${unit ? ` ${unit}` : ""}`;
+}

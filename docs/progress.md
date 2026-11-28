@@ -1,22 +1,23 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 28 Nov 2026 (paused again for a reboot, still at the Phase 2 visual-verification step)._
+_Last updated: 29 Nov 2026. Model comparison (3.1) is built and **waiting for the user's review** before Explainability starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ `npm run lint` is clean. ✅ `npm run build` passes: 15 routes, all prerendered static.
-- ✅ Chromium for Node Playwright is installed (`npx playwright install chromium`, at `%LOCALAPPDATA%\ms-playwright`).
-- ✅ Screenshot helper is in `scripts/screenshot.mjs`. It captures 1280px and 820px (tablet) widths, dark and light, logs console errors and horizontal overflow, and optionally opens the Ctrl+K palette.
-  - Run: `npm run build && npx next start -p 3100`, then in Git Bash:
-    `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs / shell --palette` (add `--full` for full-page captures).
-  - `MSYS_NO_PATHCONV=1` is required in Git Bash, which otherwise rewrites `/` into a Windows path.
-- ❌ **No shell screenshots taken yet.** The first capture was interrupted by the reboot. Next: run the command above, review the sidebar, top bar, footer logo switch and palette, then fix.
-- Then Phase 3.1, Model comparison. Nothing is written yet; the page is still the `ComingSoon` placeholder. The dataviz skill has been read, and its rules apply:
-  - legend + direct end labels;
-  - 2px lines, bars ≤ 24px with 4px rounded ends;
-  - solid hairline grid, no dual axes;
-  - a table view per chart.
-
-  Data comes from `getBacktest(period, model, k)` and `getRankMovers(asOf, model, k)` in `lib/data/index.ts`. Recharts is 3.11.2.
+- ✅ Phase 2 is verified with screenshots. The shell fixes are committed:
+  - the Ctrl+K palette crash (a missing cmdk `<Command>` root);
+  - the crowded top bar (Context popover below 1440px);
+  - the truncated nav label.
+- ✅ **3.1 Model comparison** is built and checked at 1280px and 820px, dark and light: no console errors, no horizontal overflow, and lint, typecheck and production build all pass.
+  - **Verdict:** the verdict sentence, an animated CI bar, and Sharpe, Rank IC and NDCG@30 effects with their CIs.
+  - **Selectors:** period, K and model, built as URL links.
+  - **Charts:** cumulative return and drawdown with synced crosshairs, fold bands, the as-of rule and collision-aware end labels. The per-rebalance effect bars set `?asof=` when clicked.
+  - **Metrics table:** a "News effect" column with CIs.
+  - **Rank movers:** TanStack v9 with sorting, expandable rows of real driver articles, and a "Why?" link to Explainability.
+  - Every chart has a table view.
+- ⏭ **Next: wait for review feedback on Model comparison**, then 3.2 Explainability.
+- Shared chart primitives to reuse: `components/charts/` (`ChartPanel` with its table toggle, `Legend`/`LineKey`, `TooltipCard`, `SERIES` roles, `niceTicks`).
+- Gotcha: inside a horizontal scroll wrapper, make the wrapper `relative`. Otherwise `sr-only` (absolute) header text escapes the clip and causes page overflow.
+- Screenshots: `npm run build && npx next start -p 3100`, then `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs /model-comparison mc --full`.
 
 ## Status at a glance
 
@@ -24,8 +25,8 @@ _Last updated: 28 Nov 2026 (paused again for a reboot, still at the Phase 2 visu
 |---|---|
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
-| 2 · Scaffold: tokens, shell, data prep, data layer | 🟡 Built and type-checks; **not yet screenshot-verified** |
-| 3 · Pages | ⏳ Not started (placeholder pages in place) |
+| 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
+| 3 · Pages | 🟡 3.1 Model comparison done; 3.2–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
@@ -75,14 +76,11 @@ Defaults used for the open questions in design-spec §8, since none were answere
 - `lib/format.ts` (%, pp, bps, EGP, real minus sign, "—" for null) and `lib/context.ts` (URL context).
 - Every route has a placeholder page. `/` returned 200 on the dev server (port 3100).
 
-## Not yet done or verified
-- **No screenshots taken yet.** Python Playwright isn't installed; installing it was paused. Either approve `pip install playwright` plus `python -m playwright install chromium`, or use the Node `@playwright/test` that is already in devDependencies (`npx playwright install chromium`).
-- Not run yet: `npm run lint` and a production `npm run build`.
+## Open notes
 - npm printed an "install-scripts" warning during install. Check `npm install-scripts ls` if any native dependency misbehaves.
-- `design-spec.md` mentions `[data-theme="light"]`. The implementation uses the `.dark` class (shadcn and next-themes convention). Update the spec text.
 
 ## Next steps
-1. **Finish Phase 2 verification.** Screenshot the shell at 1280px and tablet width, in dark and light themes. Check the sidebar, top bar, footer logo switch and command palette, then fix issues.
+1. ~~Finish Phase 2 verification.~~ Done 29 Nov 2026.
 2. **Phase 3: build pages in order.** For each page: build, screenshot, review against the spec and web-design-guidelines, fix, commit.
    1. Model comparison: verdict sentence and CI bar, equity and drawdown charts, metrics table with the Δ row and CIs, per-rebalance excess bars, rank movers table.
    2. Explainability.

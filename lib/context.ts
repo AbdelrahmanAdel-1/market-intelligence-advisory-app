@@ -48,3 +48,15 @@ export function withContext(href: string, params: URLSearchParams | null): strin
   if (!qs) return href;
   return href.includes("?") ? `${href}&${qs}` : `${href}?${qs}`;
 }
+
+/** Same page, with some URL params replaced (used by in-page selectors rendered as links). */
+export function hrefWith(pathname: string, params: Record<string, string | string[] | undefined>, overrides: Record<string, string>): string {
+  const next = new URLSearchParams();
+  for (const [key, v] of Object.entries(params)) {
+    const value = Array.isArray(v) ? v[0] : v;
+    if (value != null) next.set(key, value);
+  }
+  for (const [key, value] of Object.entries(overrides)) next.set(key, value);
+  const qs = next.toString();
+  return qs ? `${pathname}?${qs}` : pathname;
+}
