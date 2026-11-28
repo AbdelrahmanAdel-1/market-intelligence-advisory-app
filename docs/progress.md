@@ -1,18 +1,21 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Rankings (3.4) is built and **waiting for the user's review** before Company detail (3.5) starts._
+_Last updated: 29 Nov 2026. Companies list and detail (3.5) are built and **waiting for the user's review** before News (3.6) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified with screenshots. ✅ 3.1 Model comparison. ✅ 3.2 Explainability. ✅ 3.3 Overview.
-- ✅ **3.4 Rankings** is built and checked at 1280px and 820px, dark and light, on a test and a training date, with K = 10 and 20: no console errors or overflow, and lint, typecheck and build pass.
-  - **Grid** (TanStack v9: sorting with controlled `state.sorting`, column visibility) of all EGX100 members at the rebalance.
-  - **Header and columns:** sticky header and sticky Rank and Ticker columns; single-line rows with a separate Arabic-name column.
-  - **Portfolio marking:** a 3px indigo rule on top-K rows, a "Portfolio" chip, and a "Portfolio cut-off (K = n)" divider, shown only in rank order.
-  - **Toolbar:** a rebalance picker (`?asof=`), Top-K links, Arabic-aware search (alef/ya/ta-marbuta and diacritics), a column chooser, and CSV export.
-  - **CSV:** a provenance line first, a BOM for Excel Arabic, and empty sentiment when there's no news (not 0).
-  - **Deviation from the spec:** no row virtualisation. The universe is capped at about 100 rows, and plain rows keep Ctrl+F and screen readers working.
-- ⏭ **Next: wait for review feedback**, then 3.5 Companies list and Company detail. Use lightweight-charts v5 and check its docs; replace the `/companies/[ticker]` placeholder.
-- Gotcha: TanStack v9 has no `table.getState()`. Use controlled `state` plus `onXChange`, or `table.state`.
+- ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings.
+- ✅ **3.5 Companies** is built and checked at 1280px and 820px, dark and light, for COMI, ETEL and GBCO (no English name, as of Feb 2022): no console errors or overflow, and lint, typecheck and build pass.
+  - **`/companies`:** all 104 news-covered companies (they equal the universe) in a sortable TanStack v9 grid. Default sort is by coverage; Arabic-aware search; a "only EGX100 members at as-of" filter; rank and sentiment at as-of ("—" when not a member).
+  - **`/companies/[ticker]`:** everything is clipped to the as-of session (prices, sentiment, events, rank history, articles, coverage and snapshot facts). Panels:
+    - Price with a strip of real news volume per session (lightweight-charts v5, re-themed on toggle, hover lists headlines).
+    - Snapshot: rank, Δ, PASS count, sentiment avg/trend/shock, monthly coverage.
+    - Sentiment dynamics: avg and trend lines, with shock bars in a separate chart (different scale, no dual axis), gaps kept.
+    - Rank history: step lines, inverted, portfolio band.
+    - Event timeline: SVG lanes, ▲/▼/◆, horizon tails.
+    - Articles: the latest 25 with match-level chip, route chip and sentiment, linking on to `/news?company=`.
+  - A branded not-found for unknown tickers. With streaming the HTTP status stays 200; the content is the not-found view.
+  - **Deviation from the spec:** the per-session news dots became a count strip under the price. Heavily covered names (COMI has news on most sessions) turned the dots into a solid band.
+- ⏭ **Next: wait for review feedback**, then 3.6 News: server-side filters in the URL (`?q=&source=&company=&from=&to=&route=&sentiment=&event=`), RTL, 50 per page. Company pages already link to `/news?company=TICKER`.
 - New shared pieces:
   - `components/data/route-chip.tsx`
   - `components/data/segmented-links.tsx` (URL-param segmented control)
@@ -33,7 +36,7 @@ _Last updated: 29 Nov 2026. Rankings (3.4) is built and **waiting for the user's
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.4 done (Model comparison, Explainability, Overview, Rankings); 3.5–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.5 done (Model comparison, Explainability, Overview, Rankings, Companies); 3.6–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
