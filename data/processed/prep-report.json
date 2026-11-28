@@ -1,0 +1,55 @@
+{
+  "raw_records": 19859,
+  "raw_by_source": {
+    "Al Mal": 4214,
+    "Amwal Al Ghad": 15645
+  },
+  "dropped_missing_date": 2,
+  "url_duplicates_merged": 1877,
+  "body_hash_duplicates_removed": 54,
+  "unique_articles": 17926,
+  "unique_by_source": {
+    "Amwal Al Ghad": 15592,
+    "Al Mal": 2334
+  },
+  "empty_body_articles": 53,
+  "date_range_utc": [
+    "2021-08-01T07:32:37Z",
+    "2024-07-31T19:39:41Z"
+  ],
+  "months": 36,
+  "articles_with_companies": 3136,
+  "articles_alias_tagged": 802,
+  "alias_links_added": 809,
+  "alias_dictionary_size": 137,
+  "alias_ambiguous_dropped": 0,
+  "alias_stoplist": [
+    "شركة مدينة",
+    "فوري"
+  ],
+  "company_links_by_match_level": {
+    "alias_derived_unverified": 809,
+    "tag_archive_heading_verified": 1263,
+    "title_match_candidate_review": 742,
+    "title_match": 377,
+    "body_mention_boundary_unconfirmed_review": 506
+  },
+  "distinct_companies": 104,
+  "almal_body_status": {
+    "short_or_partial_body_review": 1206,
+    "primary_article_body_extracted_quality_unverified": 3006,
+    "http_400": 2
+  },
+  "almal_quality_flags": {
+    "article_end_boundary_not_observed": 2333,
+    "body_under_150_words_review": 305,
+    "short_body_under_100_words": 362,
+    "related_section_separated": 1,
+    "trafilatura_fallback_review": 1,
+    "high_link_density_review": 1
+  },
+  "session_rule": "Sun-Thu sessions; published after 14:30 Africa/Cairo or on Fri/Sat -> next session; no holiday calendar",
+  "rights_note": "Al Mal pages: bulk_reuse_permission_not_confirmed - show title, excerpt and link only",
+  "index_bytes": 4660333,
+  "generated_at_utc": "2026-11-28T15:39:39Z"
+}
