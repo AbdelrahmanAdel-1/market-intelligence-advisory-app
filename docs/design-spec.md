@@ -90,7 +90,7 @@ After one page, the viewer reads every chart in the same way: *indigo is what ne
 └──────────────┴──────────────────────────────────────────────────────────────────────┘
 ```
 - Sidebar is 232px and collapses to a 64px icon rail (remembered per viewer). Below 1024px it becomes an off-canvas drawer.
-- Top bar is 52px and sticky. The context selectors collapse into a single "Context" popover below 1180px.
+- Top bar is 52px and sticky. "As of" stays inline from 768px; period, model and K are inline from 1440px and otherwise fold into a single "Context" popover (as of joins them below 768px).
 - Footer is a slim 48px row. The sponsor logo sits **only** here: `<picture>` switches `finaira-logo-white.png` (dark) / `finaira-logo.png` (light) with the theme, 18px tall, `opacity: .7`, with alt text "Finaira".
 - Page header: title (24/32, weight 600), a one-sentence description in muted text, and provenance plus actions right-aligned.
 
@@ -248,7 +248,7 @@ A visual version of the architecture (an SVG diagram: data layer and NLP layer m
 
 ## 5. Design tokens
 
-### Color (CSS variables on `:root`; dark is default, light under `[data-theme="light"]`)
+### Color (CSS variables: light values on `:root`, dark on `.dark` — next-themes class strategy; dark is the default theme)
 | Token | Dark (default) | Light |
 |---|---|---|
 | `--bg` app | `#0E0E14` | `#F7F7FB` |

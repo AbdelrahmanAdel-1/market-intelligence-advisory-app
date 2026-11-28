@@ -95,7 +95,7 @@ export function WorkspaceSwitcher() {
               .map((w) => w[0])
               .join("")}
           </span>
-          <span className="hidden truncate font-medium sm:inline">{current.name}</span>
+          <span className="hidden truncate font-medium 2xl:inline">{current.name}</span>
           <ChevronsUpDown className="size-3.5 shrink-0 text-subtle" />
         </button>
       </DropdownMenuTrigger>

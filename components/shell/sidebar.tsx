@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useSyncExternalStore } from "react";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Sparkle } from "lucide-react";
 import { Wordmark } from "@/components/brand/logo";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { withContext } from "@/lib/context";
@@ -59,8 +59,9 @@ function NavLink({ item, active, collapsed, search, onNavigate }: { item: NavIte
       <Icon className={cn("size-[18px] shrink-0", active ? "text-accent-light" : "text-subtle group-hover:text-muted-foreground")} />
       {!collapsed && <span className="truncate">{item.label}</span>}
       {!collapsed && item.core && (
-        <span className="ml-auto rounded-sm bg-tint-violet px-1.5 py-px text-[11px] font-medium text-accent-light" title="Core research view">
-          Core
+        <span className="ml-auto flex shrink-0 items-center text-accent-light" title="Core research view">
+          <Sparkle className="size-3.5 fill-current" aria-hidden />
+          <span className="sr-only">(core research view)</span>
         </span>
       )}
     </Link>
