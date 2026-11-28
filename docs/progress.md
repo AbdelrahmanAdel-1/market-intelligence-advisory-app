@@ -1,18 +1,18 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Overview (3.3) is built and **waiting for the user's review** before Rankings (3.4) starts._
+_Last updated: 29 Nov 2026. Rankings (3.4) is built and **waiting for the user's review** before Company detail (3.5) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified with screenshots. ✅ 3.1 Model comparison. ✅ 3.2 Explainability.
-- ✅ **3.3 Overview** is built and checked at 1280px and 820px, dark and light, including the first test rebalance (`?asof=2022-08-01`): no console errors or overflow, and lint, typecheck, build and smoke pass.
-  - **KPI tiles**, each with its own provenance tag: portfolio vs EGX30 with a sparkline; the news edge with a mini CI; PASS rate with a meter; articles this period (REAL) with monthly columns.
-  - **Equity curves** up to the as-of date only.
-  - **Latest signals:** real headlines.
-  - **Sector heat strip:** coral↔teal, with hatched "—" for no PASS news, a shared hover tooltip and a full table view.
-  - **Data-layer change (point-in-time fix):** `OverviewResult.newsEdge` is now computed only over holding periods **completed** by as-of, and is `null` below 3. New fields are `newsEdgeRebalances`, `split` and `since`. Previously the full test period leaked into earlier as-of dates.
-  - Before any completed holding period, return KPIs show "—", not 0%.
-  - `/companies/[ticker]` has a placeholder page, so company links no longer 404 (3.5 replaces it).
-- ⏭ **Next: wait for review feedback**, then 3.4 Rankings. Use TanStack v9 as on the movers table: `useTable` + `tableFeatures({...})`; see `components/model-comparison/rank-movers.tsx`.
+- ✅ Phase 2 is verified with screenshots. ✅ 3.1 Model comparison. ✅ 3.2 Explainability. ✅ 3.3 Overview.
+- ✅ **3.4 Rankings** is built and checked at 1280px and 820px, dark and light, on a test and a training date, with K = 10 and 20: no console errors or overflow, and lint, typecheck and build pass.
+  - **Grid** (TanStack v9: sorting with controlled `state.sorting`, column visibility) of all EGX100 members at the rebalance.
+  - **Header and columns:** sticky header and sticky Rank and Ticker columns; single-line rows with a separate Arabic-name column.
+  - **Portfolio marking:** a 3px indigo rule on top-K rows, a "Portfolio" chip, and a "Portfolio cut-off (K = n)" divider, shown only in rank order.
+  - **Toolbar:** a rebalance picker (`?asof=`), Top-K links, Arabic-aware search (alef/ya/ta-marbuta and diacritics), a column chooser, and CSV export.
+  - **CSV:** a provenance line first, a BOM for Excel Arabic, and empty sentiment when there's no news (not 0).
+  - **Deviation from the spec:** no row virtualisation. The universe is capped at about 100 rows, and plain rows keep Ctrl+F and screen readers working.
+- ⏭ **Next: wait for review feedback**, then 3.5 Companies list and Company detail. Use lightweight-charts v5 and check its docs; replace the `/companies/[ticker]` placeholder.
+- Gotcha: TanStack v9 has no `table.getState()`. Use controlled `state` plus `onXChange`, or `table.state`.
 - New shared pieces:
   - `components/data/route-chip.tsx`
   - `components/data/segmented-links.tsx` (URL-param segmented control)
@@ -33,7 +33,7 @@ _Last updated: 29 Nov 2026. Overview (3.3) is built and **waiting for the user's
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.3 done (Model comparison, Explainability, Overview); 3.4–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.4 done (Model comparison, Explainability, Overview, Rankings); 3.5–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
