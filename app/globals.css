@@ -50,6 +50,7 @@
   --series-news: #4652e0;
   --series-price: #b86a1c;
   --series-bench: #8a8aa0;
+  --on-series: #ffffff; /* label ink inside a series fill */
   --div-neg: #d4553f;
   --div-mid: #efeff4;
   --div-pos: #00918a;
@@ -122,6 +123,7 @@
   --series-news: #7c86ff;
   --series-price: #d9822b;
   --series-bench: #8a8aa0;
+  --on-series: #0e0e14;
   --div-neg: #e86a55;
   --div-mid: #383842;
   --div-pos: #2fa6a6;
@@ -160,6 +162,7 @@
   --color-series-news: var(--series-news);
   --color-series-price: var(--series-price);
   --color-series-bench: var(--series-bench);
+  --color-on-series: var(--on-series);
   --color-div-neg: var(--div-neg);
   --color-div-mid: var(--div-mid);
   --color-div-pos: var(--div-pos);

@@ -1,23 +1,27 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Model comparison (3.1) is built and **waiting for the user's review** before Explainability starts._
+_Last updated: 29 Nov 2026. Explainability (3.2) is built and **waiting for the user's review** before Overview (3.3) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified with screenshots. The shell fixes are committed:
-  - the Ctrl+K palette crash (a missing cmdk `<Command>` root);
-  - the crowded top bar (Context popover below 1440px);
-  - the truncated nav label.
-- ✅ **3.1 Model comparison** is built and checked at 1280px and 820px, dark and light: no console errors, no horizontal overflow, and lint, typecheck and production build all pass.
-  - **Verdict:** the verdict sentence, an animated CI bar, and Sharpe, Rank IC and NDCG@30 effects with their CIs.
-  - **Selectors:** period, K and model, built as URL links.
-  - **Charts:** cumulative return and drawdown with synced crosshairs, fold bands, the as-of rule and collision-aware end labels. The per-rebalance effect bars set `?asof=` when clicked.
-  - **Metrics table:** a "News effect" column with CIs.
-  - **Rank movers:** TanStack v9 with sorting, expandable rows of real driver articles, and a "Why?" link to Explainability.
-  - Every chart has a table view.
-- ⏭ **Next: wait for review feedback on Model comparison**, then 3.2 Explainability.
+- ✅ Phase 2 is verified with screenshots, and the shell fixes are committed.
+- ✅ **3.1 Model comparison** is built: verdict with CI bar, performance charts, metrics table and rank movers.
+- ✅ **3.2 Explainability** is built and checked at 1280px and 820px, dark and light: no console errors or overflow, and lint, typecheck and build pass.
+  - **Global importance:** grouped Price / News bars with value labels on the top 5.
+  - **Price vs news share:** a segmented bar per period.
+  - **Importance over time:** 8 small multiples with a shared y-axis, the training band and the as-of rule.
+  - **Ablation:** dot-and-CI facets for Δ NDCG@30 and Δ Sharpe, with a zero rule.
+  - **SHAP waterfall** (`?ticker=`, picker grouped by portfolio): "no news (not neutral)" rows, and the article list with REVIEW/REJECT shown as excluded.
+  - **Measure toggle:** SHAP / Gain via `?measure=`.
+  - A non-member `?ticker=` falls back with a visible point-in-time notice.
+- ⏭ **Next: wait for review feedback**, then 3.3 Overview.
+- New shared pieces:
+  - `components/data/route-chip.tsx`
+  - `components/data/segmented-links.tsx` (URL-param segmented control)
+  - the `--on-series` token (label ink inside series fills)
 - Shared chart primitives to reuse: `components/charts/` (`ChartPanel` with its table toggle, `Legend`/`LineKey`, `TooltipCard`, `SERIES` roles, `niceTicks`).
 - Gotcha: inside a horizontal scroll wrapper, make the wrapper `relative`. Otherwise `sr-only` (absolute) header text escapes the clip and causes page overflow.
-- Screenshots: `npm run build && npx next start -p 3100`, then `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs /model-comparison mc --full`.
+- Screenshots: `npm run build && npx next start -p 3100`, then `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs /explainability ex --full` (`--only=1280-dark` for one variant).
+- Lint gotcha: the React-compiler rule forbids mutating a local during render (for example, a running total inside `.map`). Compute it in a pure helper instead.
 
 ## Status at a glance
 
@@ -26,7 +30,7 @@ _Last updated: 29 Nov 2026. Model comparison (3.1) is built and **waiting for th
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1 Model comparison done; 3.2–3.10 still to build |
+| 3 · Pages | 🟡 3.1 Model comparison and 3.2 Explainability done; 3.3–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
