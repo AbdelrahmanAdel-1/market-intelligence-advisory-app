@@ -1,19 +1,20 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. News (3.6) is built and **waiting for the user's review** before NLP quality (3.7) starts._
+_Last updated: 29 Nov 2026. NLP quality (3.7) is built and **waiting for the user's review** before Data & universe (3.8) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies.
-- ✅ **3.6 News** is built and checked at 1280px and 820px, dark and light, with filters, no results and junk params: no console errors or overflow, and lint, typecheck and build pass.
-  - **Filters:** all in the URL (`q, source, company, tagged, from, to, sentiment, event, route, page`), validated on the server (unknown values are ignored), and applied server-side by `searchArticles`, 50 per page. The client never gets the index.
-  - **Rail layout:** a left filter rail at ≥ 1280px, a top grid below that. Selects apply on change and search applies on Enter. The company control is a cmdk combobox. There are removable active-filter chips and numbered pagination.
-  - **Feed row:**
-    - source, Cairo publish time and the session it affects;
-    - Arabic title (RTL, 16/28) and a 2-line excerpt, with an "Open source" link (rule 7: never the body);
-    - per-company chips: ticker, sentiment for PASS or "—" otherwise, and route; unverified links get a dashed border;
-    - event chips, and "No company tag" for untagged articles.
-  - **Point-in-time cap:** articles published **before** the as-of date. Every listed article's session is ≤ as-of and the total is exact; "To" can't exceed the cap.
-- ⏭ **Next: wait for review feedback**, then 3.7 NLP quality (gauge rows with pass-condition markers, Qwen per-field table, reliability diagram, risk–coverage with a draggable τ, G1–G8 gate bars, route distribution). Data: `getNlpQuality()`.
+- ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies, 3.6 News.
+- ✅ **3.7 NLP quality** is built and checked at 1280px and 820px, dark and light: no console errors or overflow, and lint, typecheck and build pass. The τ slider (keyboard), chart click and reset are tested.
+  - **Summary sentence:** "n of 6 pass conditions are met", with a status chip per condition.
+  - **Gauge rows** (Laya F1, κ, severe flips, evidence; ECE; PASS precision): value, CI whisker, the dashed pass-condition marker with its label above, the pass side of the track tinted, and a status chip.
+  - **Deviation from the spec:** a third status, **Borderline**, for when the 95% CI straddles the threshold. Meets and Below need the whole CI on one side.
+  - **Qwen per-field table:** score with CI against human parity.
+  - **Reliability diagram:** before and after calibration against the diagonal; empty bins are not plotted.
+  - **Risk–coverage:** a τ range slider (the keyboard path for "draggable τ") plus click-to-select, with a live readout. It is labelled as the **G6 confidence gate only**, so its precision (0.787 at τ 0.6) doesn't look like it contradicts the full-PASS-route gauge (0.874).
+  - **G1–G8 gate bars:** zero baseline, weakest gate in the warn colour.
+  - **Routes:** a segmented 100% bar plus monthly stacked columns, with route icons in the legend.
+- ⏭ **Next: wait for review feedback**, then 3.8 Data & universe: a membership timeline (`getUniverse()`), security-master stats as stated figures, a REAL coverage heatmap (`getCoverage()`, zero months blank), and REAL data-quality flags (`getDataQuality()`).
+- Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
   - `components/data/segmented-links.tsx` (URL-param segmented control)
@@ -34,7 +35,7 @@ _Last updated: 29 Nov 2026. News (3.6) is built and **waiting for the user's rev
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.6 done (Model comparison, Explainability, Overview, Rankings, Companies, News); 3.7–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.7 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality); 3.8–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
