@@ -125,7 +125,7 @@ function EndLabel({ k, index, lastIndex, x, y, value }: { k: StrategyKey; index?
   );
 }
 
-export function CumulativeChart({ points, bands, asOf }: { points: Point[]; bands: Band[]; asOf: string }) {
+export function CumulativeChart({ points, bands, asOf, height = 300 }: { points: Point[]; bands: Band[]; asOf: string; height?: number }) {
   const data = useMemo(() => points.map((p) => ({ ...p, t: toTime(p.date) })), [points]);
   const ticks = useMemo(() => quarterTicks(data), [data]);
   const domain: [number, number] = [data[0]?.t ?? 0, data.at(-1)?.t ?? 1];
@@ -137,7 +137,7 @@ export function CumulativeChart({ points, bands, asOf }: { points: Point[]; band
   }, [points]);
 
   return (
-    <div className="h-[300px]" role="img" aria-label="Cumulative return of EGX30, Quant-only and Quant+NLP over the selected period. Use the table view for values.">
+    <div style={{ height }} role="img" aria-label="Cumulative return of EGX30, Quant-only and Quant+NLP over the selected period. Use the table view for values.">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={MARGIN} syncId={SYNC}>
           <CartesianGrid vertical={false} stroke="var(--grid)" />

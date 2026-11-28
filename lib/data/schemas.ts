@@ -370,7 +370,16 @@ export const OverviewResult = z.object({
   asOf: IsoDate,
   portfolioReturn: z.number(),
   benchmarkReturn: z.number(),
-  newsEdge: Interval,
+  /**
+   * News effect on annualised return over the holding periods COMPLETED by asOf (point-in-time:
+   * no look-ahead). Null when fewer than 3 periods have completed.
+   */
+  newsEdge: Interval.nullable(),
+  /** Number of completed holding periods behind newsEdge, and the split they come from. */
+  newsEdgeRebalances: z.number().int(),
+  split: Split,
+  /** Cumulative-return start (first session of the split). */
+  since: IsoDate,
   passRate: z.number(),
   articlesThisPeriod: z.number().int(),
   articlesPriorPeriod: z.number().int(),

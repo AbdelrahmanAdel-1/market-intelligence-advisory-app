@@ -8,14 +8,14 @@ import { ChartPanel, DataTable } from "@/components/charts/chart-panel";
 import { Legend, LineKey, SwatchKey } from "@/components/charts/chart-parts";
 import { SERIES, SERIES_ORDER } from "@/components/charts/series";
 import { MetricsTable } from "@/components/model-comparison/metrics-table";
-import { type Band, CumulativeChart, DrawdownChart, ExcessBars, ExcessTable } from "@/components/model-comparison/performance-charts";
+import { CumulativeChart, DrawdownChart, ExcessBars, ExcessTable } from "@/components/model-comparison/performance-charts";
+import { bandsOf } from "@/components/charts/bands";
 import { RankMoversTable } from "@/components/model-comparison/rank-movers";
 import { ComparisonSelectors } from "@/components/model-comparison/selectors";
 import { Verdict } from "@/components/model-comparison/verdict";
 import { Delta } from "@/components/data/delta";
 import { resolveContext } from "@/lib/context";
 import { getBacktest, getMeta, getRankMovers } from "@/lib/data";
-import type { BacktestResult } from "@/lib/data/schemas";
 import { date, int, pct, pp } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Model comparison" };
@@ -35,18 +35,6 @@ export default function ModelComparisonPage({ searchParams }: { searchParams: Pr
       </Suspense>
     </>
   );
-}
-
-/** Fold bands for the time charts: alternate shading, labelled. */
-function bandsOf(bt: BacktestResult): Band[] {
-  const end = bt.curve.at(-1)?.date ?? bt.rebalances.at(-1)?.date ?? "";
-  if (bt.period === "train") return [{ from: bt.rebalances[0].date, to: end, label: "Training (in-sample)", shaded: false }];
-  const folds = [...new Set(bt.rebalances.map((r) => r.fold))];
-  return folds.map((f, i) => {
-    const first = bt.rebalances.find((r) => r.fold === f)!.date;
-    const next = bt.rebalances.find((r) => r.fold === folds[i + 1])?.date ?? end;
-    return { from: first, to: next, label: `Fold ${f}`, shaded: i % 2 === 1 };
-  });
 }
 
 async function Comparison({ searchParams }: { searchParams: Promise<SearchParams> }) {

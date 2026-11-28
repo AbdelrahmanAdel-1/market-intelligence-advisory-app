@@ -1,23 +1,26 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Explainability (3.2) is built and **waiting for the user's review** before Overview (3.3) starts._
+_Last updated: 29 Nov 2026. Overview (3.3) is built and **waiting for the user's review** before Rankings (3.4) starts._
 
 ## ⏸ Where I stopped (resume here)
-- ✅ Phase 2 is verified with screenshots, and the shell fixes are committed.
-- ✅ **3.1 Model comparison** is built: verdict with CI bar, performance charts, metrics table and rank movers.
-- ✅ **3.2 Explainability** is built and checked at 1280px and 820px, dark and light: no console errors or overflow, and lint, typecheck and build pass.
-  - **Global importance:** grouped Price / News bars with value labels on the top 5.
-  - **Price vs news share:** a segmented bar per period.
-  - **Importance over time:** 8 small multiples with a shared y-axis, the training band and the as-of rule.
-  - **Ablation:** dot-and-CI facets for Δ NDCG@30 and Δ Sharpe, with a zero rule.
-  - **SHAP waterfall** (`?ticker=`, picker grouped by portfolio): "no news (not neutral)" rows, and the article list with REVIEW/REJECT shown as excluded.
-  - **Measure toggle:** SHAP / Gain via `?measure=`.
-  - A non-member `?ticker=` falls back with a visible point-in-time notice.
-- ⏭ **Next: wait for review feedback**, then 3.3 Overview.
+- ✅ Phase 2 is verified with screenshots. ✅ 3.1 Model comparison. ✅ 3.2 Explainability.
+- ✅ **3.3 Overview** is built and checked at 1280px and 820px, dark and light, including the first test rebalance (`?asof=2022-08-01`): no console errors or overflow, and lint, typecheck, build and smoke pass.
+  - **KPI tiles**, each with its own provenance tag: portfolio vs EGX30 with a sparkline; the news edge with a mini CI; PASS rate with a meter; articles this period (REAL) with monthly columns.
+  - **Equity curves** up to the as-of date only.
+  - **Latest signals:** real headlines.
+  - **Sector heat strip:** coral↔teal, with hatched "—" for no PASS news, a shared hover tooltip and a full table view.
+  - **Data-layer change (point-in-time fix):** `OverviewResult.newsEdge` is now computed only over holding periods **completed** by as-of, and is `null` below 3. New fields are `newsEdgeRebalances`, `split` and `since`. Previously the full test period leaked into earlier as-of dates.
+  - Before any completed holding period, return KPIs show "—", not 0%.
+  - `/companies/[ticker]` has a placeholder page, so company links no longer 404 (3.5 replaces it).
+- ⏭ **Next: wait for review feedback**, then 3.4 Rankings. Use TanStack v9 as on the movers table: `useTable` + `tableFeatures({...})`; see `components/model-comparison/rank-movers.tsx`.
 - New shared pieces:
   - `components/data/route-chip.tsx`
   - `components/data/segmented-links.tsx` (URL-param segmented control)
   - the `--on-series` token (label ink inside series fills)
+  - `components/charts/bands.ts` (fold bands)
+  - `components/overview/kpi.tsx` (`KpiTile`, `Sparkline`, `SparkColumns`, `MiniCI`, `Meter`)
+  - `heatColor()` in `components/overview/heat-strip.tsx` (reuse for company sentiment)
+  - `Panel` titles keep a min width, so long provenance tags wrap below instead of squeezing the title
 - Shared chart primitives to reuse: `components/charts/` (`ChartPanel` with its table toggle, `Legend`/`LineKey`, `TooltipCard`, `SERIES` roles, `niceTicks`).
 - Gotcha: inside a horizontal scroll wrapper, make the wrapper `relative`. Otherwise `sr-only` (absolute) header text escapes the clip and causes page overflow.
 - Screenshots: `npm run build && npx next start -p 3100`, then `MSYS_NO_PATHCONV=1 OUT=<dir> node scripts/screenshot.mjs /explainability ex --full` (`--only=1280-dark` for one variant).
@@ -30,7 +33,7 @@ _Last updated: 29 Nov 2026. Explainability (3.2) is built and **waiting for the 
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1 Model comparison and 3.2 Explainability done; 3.3–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.3 done (Model comparison, Explainability, Overview); 3.4–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:

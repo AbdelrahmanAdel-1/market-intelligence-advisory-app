@@ -19,7 +19,7 @@ import type {
 } from "../../schemas";
 import { ArticleQuery as ArticleQuerySchema, DataQualityReport as DataQualitySchema } from "../../schemas";
 import type { DataSource, Envelope } from "../../source";
-import { backtest } from "./backtest";
+import { backtest, bootstrapDelta, runStrategy } from "./backtest";
 import { PERIOD_LABELS, rebalancesInPeriod, sessionIndexOnOrBefore } from "./calendar";
 import { explainability, waterfall } from "./explain";
 import { MODEL_LABELS, displayScore } from "./model";
@@ -236,6 +236,12 @@ export const mockSource: DataSource = {
     const upto = bt.curve.filter((p) => p.date <= world.sessions[snap.ti]);
     const last = upto[upto.length - 1] ?? bt.curve[0];
 
+    // Point-in-time edge: only holding periods that finished on or before asOf.
+    const split = rb.split === "test" ? "test" : "train";
+    const done = rebalancesInPeriod(world.rebalances, split).filter((r) => r.date < rb.date);
+    const newsEdge =
+      done.length >= 3 ? bootstrapDelta(runStrategy(world, model, "quant", k, done), runStrategy(world, model, "news", k, done)).annReturn : null;
+
     const prevRb = world.rebalances[rb.index - 1];
     const prev2 = world.rebalances[rb.index - 2];
     const inRange = (from: string | undefined, to: string) =>
@@ -286,7 +292,10 @@ export const mockSource: DataSource = {
       asOf: rb.date,
       portfolioReturn: last.news,
       benchmarkReturn: last.egx30,
-      newsEdge: bt.delta.annReturn,
+      newsEdge: newsEdge && { value: round(newsEdge.value, 5), lo: round(newsEdge.lo, 5), hi: round(newsEdge.hi, 5) },
+      newsEdgeRebalances: done.length,
+      split,
+      since: bt.curve[0].date,
       passRate: round(passRate, 4),
       articlesThisPeriod,
       articlesPriorPeriod,

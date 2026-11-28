@@ -36,7 +36,7 @@ export function Panel({
     <As id={id} aria-labelledby={title ? headingId : undefined} className={cn("flex min-w-0 flex-col rounded-lg border border-border bg-surface-1", className)}>
       {(title || actions || provenance) && (
         <header className={cn("flex flex-wrap items-start gap-x-4 gap-y-2", dense ? "px-4 pt-3.5" : "px-5 pt-4")}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[min(100%,14rem)] flex-1">
             {title && (
               <h2 id={headingId} className="text-[15px] leading-6 font-semibold text-foreground">
                 {title}
