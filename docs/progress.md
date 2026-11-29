@@ -1,6 +1,6 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. **Paused by the user** after 3.7 NLP quality. No server is running._
+_Last updated: 29 Nov 2026. 3.8 Data & universe built after the user said "next" (no feedback given yet on 3.1–3.7). Server runs on port 3100 (`next start`)._
 
 ## 🔎 Review status (read first when resuming)
 - **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
@@ -9,6 +9,14 @@ _Last updated: 29 Nov 2026. **Paused by the user** after 3.7 NLP quality. No ser
 
 ## ⏸ Where I stopped (resume here)
 - ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies, 3.6 News.
+- ✅ **3.8 Data & universe** (`components/data-universe/*`), checked at 1280px and 820px, dark and light: no console errors or overflow, lint/typecheck/build pass, toggles tested.
+  - News corpus stats [R] and security-master stated figures (source cited in a footnote, no provenance tag).
+  - Membership: index × review swimlane (members, ▲ joined / ▼ left, count in the real snapshot) + a security × review matrix (Changes only 57 / All 104). A dot marks real Al Mal snapshot membership; the rest is generated.
+  - Articles per month by source [R] (Al Mal `--seq-5`, Amwal `--seq-3`).
+  - Coverage heatmap [R]: 5 sequential bins (1, 2–3, 4–6, 7–11, 12+), zero = blank; All links / Al Mal tags / Alias-derived; top 25 or all.
+  - Dedup funnel, match-level bars with Verified/Review/Unverified chips, Al Mal body status (base: 4,214 raw records) and quality flags (base: 2,334 unique articles), rules applied.
+  - Point-in-time: reviews starting after the as-of date and months on/after the as-of month (the as-of month is partial) are greyed, not hidden — this is an audit page.
+  - Gotcha: constants shared between server and client components must live in a non-`"use client"` module (`model.ts`), or the server gets a client reference instead of the value.
 - ✅ **3.7 NLP quality** is built and checked at 1280px and 820px, dark and light: no console errors or overflow, and lint, typecheck and build pass. The τ slider (keyboard), chart click and reset are tested.
   - **Summary sentence:** "n of 6 pass conditions are met", with a status chip per condition.
   - **Gauge rows** (Laya F1, κ, severe flips, evidence; ECE; PASS precision): value, CI whisker, the dashed pass-condition marker with its label above, the pass side of the track tinted, and a status chip.
@@ -18,7 +26,7 @@ _Last updated: 29 Nov 2026. **Paused by the user** after 3.7 NLP quality. No ser
   - **Risk–coverage:** a τ range slider (the keyboard path for "draggable τ") plus click-to-select, with a live readout. It is labelled as the **G6 confidence gate only**, so its precision (0.787 at τ 0.6) doesn't look like it contradicts the full-PASS-route gauge (0.874).
   - **G1–G8 gate bars:** zero baseline, weakest gate in the warn colour.
   - **Routes:** a segmented 100% bar plus monthly stacked columns, with route icons in the legend.
-- ⏭ **Next:** first get the user's review of Model comparison (and the other built pages), then 3.8 Data & universe: a membership timeline (`getUniverse()`), security-master stats as stated figures, a REAL coverage heatmap (`getCoverage()`, zero months blank), and REAL data-quality flags (`getDataQuality()`).
+- ⏭ **Next:** 3.9 Methodology (SVG architecture diagram, the 8 build rules as a 2×4 grid, the worked Al-Ofoq example as a stepper, "What counts as an answer"). Model comparison feedback is still outstanding.
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
@@ -40,7 +48,7 @@ _Last updated: 29 Nov 2026. **Paused by the user** after 3.7 NLP quality. No ser
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.7 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality); 3.8–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.8 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality, Data & universe); 3.9–3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
