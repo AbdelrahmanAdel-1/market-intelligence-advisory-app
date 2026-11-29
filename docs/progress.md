@@ -1,11 +1,13 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. The user reviewed all Phase 3 pages (no changes requested). Phase 4 is complete and the README is written._ Server runs on port 3100 (`next start`)._
+_Last updated: 29 Nov 2026. All phases (0–4) are complete and committed; the working tree is clean. **No server is running.**_
 
-## 🔎 Review status (read first when resuming)
-- **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
-- 3.2–3.7 (Explainability, Overview, Rankings, Companies, News, NLP quality) were each built after the user said "next". No feedback on them is recorded, so treat them as unreviewed too.
-- To resume: `npm run build && npx next start -p 3100`, then open http://localhost:3100/model-comparison with the user.
+## 🔎 Status (read first when resuming)
+- **The user has reviewed every page** (3.1–3.10) and requested no changes to them. They are preparing a meeting to present the app, using `README.md` (§3 walkthrough, §5 page guide).
+- Post-review changes the user asked for: Phase 4, the README, and a **sticky footer** (always visible at the bottom of the viewport; `components/shell/footer.tsx`, commit `78ff054`).
+- Sign-in is a demo: any well-formed email and any non-empty password work (for example `analyst@demo.example` / `demo`), and "Continue with SSO" signs in with one click. Pages are not gated.
+- To resume: `npm run build && npx next start -p 3100`, then http://localhost:3100. Run `npm run audit` against the running server after UI changes (expects all checks to pass).
+- Likely next work: connecting the real data-layer exports (security master, prices, membership) or the FastAPI backend (`DATA_SOURCE=http`, README §7). Ask the user before starting.
 
 ## ⏸ Where I stopped (resume here)
 - ✅ Phase 2 is verified. ✅ 3.1 Model comparison, 3.2 Explainability, 3.3 Overview, 3.4 Rankings, 3.5 Companies, 3.6 News.
@@ -46,6 +48,7 @@ _Last updated: 29 Nov 2026. The user reviewed all Phase 3 pages (no changes requ
   - Fixes: Watchlists phone overflow (grid-cols-1); PageHeader wraps the badge below the title on phones; ThemeProvider `enableSystem` (the Settings "System" option didn't follow the OS before).
   - Performance measured: LCP 100–300 ms (company detail ~660 ms), JS 225–455 KB gz. Company detail HTML is ~150 KB gz because Next embeds both the PPR shell payload and the resumed payload; left as is.
 - ✅ **README.md**: setup, real vs illustrative, a 10-minute meeting walkthrough, a section-by-section guide to every page, architecture, the FastAPI switch with endpoints, data prep, quality results and limitations.
+- ✅ **Sticky footer** (user request after Phase 4): `sticky bottom-0 z-20` with a translucent background, so it stays in view while content scrolls behind it; the project line is hidden below `sm`. Verified at 390px and 1280px on long and short pages; the audit still passes.
 - ⏭ **Next:** whatever the user asks after the meeting (for example connecting real data-layer exports, or the FastAPI backend).
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
