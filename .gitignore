@@ -15,8 +15,8 @@ __pycache__/
 .venv/
 
 # Env & local
-.env
-.env*.local
+.env*
+!.env.example
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
@@ -30,6 +30,18 @@ screenshots/
 /coverage
 npm-debug.log*
 
-# Processed article text (titles/excerpts; reuse rights not confirmed) — regenerate with scripts/prepare_data.py
-data/processed/articles-index.json
-data/processed/articles/
+# Processed data (article titles/excerpts; reuse rights not confirmed) — regenerate with `npm run prepare-data`
+data/processed/
+
+# Temp & editor files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log
+tmp/
+.temp/
+.idea/
+.vscode/
+~$*

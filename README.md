@@ -54,6 +54,18 @@ Three other rules hold everywhere:
 
 Requirements: Node 20+ (tested on 24), Python 3.11+ (only for data preparation).
 
+### First-time setup (teammates)
+
+The news data is **not in the repository**: its bulk-reuse rights aren't confirmed. Each teammate gets the raw file privately and generates the processed data locally:
+
+1. Clone the repo and run `npm install`.
+2. Get `EGX_News_100MB_Sample.json` from the team (shared privately, never through git).
+3. Put it at **`data/raw/EGX_News_100MB_Sample.json`** (create the `data/raw/` folder if it doesn't exist).
+4. Run **`npm run prepare-data`**. It writes everything under `data/processed/`.
+5. Run `npm run dev` and open http://localhost:3000.
+
+Until step 4 has run, the app has no data to read and pages fail to load. Both `data/raw/` and `data/processed/` are git-ignored, so don't force-add them.
+
 ```bash
 npm install
 npm run prepare-data      # needs data/raw/EGX_News_100MB_Sample.json (not in git)
@@ -72,7 +84,7 @@ For development, use `npm run dev` (port 3000).
 | `npm run audit` | Against a running server: page overflow, console errors and axe-core WCAG 2.2 AA checks on every route (§9) |
 | `node scripts/screenshot.mjs /route name --full` | Screenshots at 1280px and 820px, dark and light (`OUT=<dir>`) |
 
-`articles-index.json` and the `articles/` shards contain article text, so they are git-ignored. Regenerate them with `prepare-data`.
+All of `data/processed/` is git-ignored. `articles-index.json` and the `articles/` shards contain article titles and excerpts, and the rest is derived from the same file. Regenerate it with `prepare-data`.
 
 **Sign-in** is a demo. Any email and password work, and pages don't require it, so you can open any link directly.
 
