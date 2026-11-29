@@ -14,6 +14,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: { default: "Market Intelligence & Advisory", template: "%s · Market Intelligence & Advisory" },
   description: "Does Arabic financial news improve EGX stock selection? Quant-only vs Quant+NLP, with explainability.",
+  authors: [{ name: "NexaForge team" }],
+  creator: "NexaForge team",
 };
 
 export const viewport: Viewport = {

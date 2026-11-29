@@ -19,7 +19,11 @@ export function Footer() {
     // Sticky to the bottom of the viewport on every page: always visible, and it still sits in the
     // normal flow, so it never hides the end of the page. On phones the project line is dropped to save space.
     <footer className="sticky bottom-0 z-20 flex min-h-12 flex-wrap items-center gap-x-6 gap-y-2 border-t border-border bg-background/90 px-4 py-2.5 text-[12px] text-muted-foreground backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-6">
-      <span className="hidden sm:inline">Market Intelligence &amp; Advisory — graduation research project</span>
+      <p>
+        <span className="hidden sm:inline">Market Intelligence &amp; Advisory, a graduation project by the </span>
+        <span className="sm:hidden">By the </span>
+        <span className="font-medium text-text-2">NexaForge team</span>
+      </p>
       <nav aria-label="Footer" className="flex gap-4">
         <Link href="/methodology" className="hover:text-foreground">
           Methodology

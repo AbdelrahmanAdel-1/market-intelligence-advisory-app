@@ -393,4 +393,4 @@ docs/                    overview, design spec, progress log
 
 ---
 
-*Sponsored by Finaira.*
+*Built by the NexaForge team. Sponsored by Finaira.*

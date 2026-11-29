@@ -176,8 +176,25 @@ export default function MethodologyPage() {
             </table>
           </div>
         </Panel>
+
+        <Panel id="about" className="col-span-12" title="About this project" description="Who built this app and the context it was built in.">
+          <dl className="grid gap-4 text-dense sm:grid-cols-3">
+            <Credit term="Built by">NexaForge team</Credit>
+            <Credit term="Co-supervised by">Finaira</Credit>
+            <Credit term="Context">Graduation research project</Credit>
+          </dl>
+        </Panel>
       </div>
     </>
+  );
+}
+
+function Credit({ term, children }: { term: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="text-[12px] text-muted-foreground">{term}</dt>
+      <dd className="mt-0.5 font-medium text-foreground">{children}</dd>
+    </div>
   );
 }
 
