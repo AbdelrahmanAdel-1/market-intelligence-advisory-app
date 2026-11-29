@@ -1,6 +1,6 @@
 # Market Intelligence & Advisory — project guide
 
-B2B web app (graduation project, sponsored by Finaira) answering one research question:
+B2B web app (graduation project by the NexaForge team, co-supervised by Finaira) answering one research question:
 **"Can Arabic financial-news sentiment improve EGX stock selection and outperform the EGX30?"**
 
 Full system description: `docs/Market_Intelligence_Advisory_End_to_End_Overview.md`.

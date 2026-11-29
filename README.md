@@ -1,6 +1,6 @@
 # Market Intelligence & Advisory
 
-A B2B research web app, built as a graduation project sponsored by **Finaira**, that answers one question:
+A B2B research web app, built as a graduation project co-supervised by **Finaira**, that answers one question:
 
 > **Can Arabic financial-news sentiment improve EGX stock selection and outperform the EGX30?**
 
@@ -393,4 +393,4 @@ docs/                    overview, design spec, progress log
 
 ---
 
-*Built by the NexaForge team. Sponsored by Finaira.*
+*Built by the NexaForge team. Co-supervised by Finaira.*
