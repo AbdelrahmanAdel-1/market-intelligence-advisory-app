@@ -46,7 +46,7 @@ Design spec (IA, wireframes, components, tokens, charts): `docs/design-spec.md`.
 - Semantic: positive `#1A8F62` (bg `#E3F6EE`), negative `#C92B44` (bg `#FFE8EC`), warning/REVIEW `#A86A12` (bg `#FFF2DC`)
 - Glow: blurred `#B07CFF → #5E6BFF`, sparingly (header/hero, empty states).
 - Red/green always paired with an icon or +/− sign. Formats: EGP, %, bps, tabular numbers.
-- Sponsor logo (`public/brand/finaira-logo-white.png` dark / `finaira-logo.png` light) appears **only** in the footer "Sponsored by", ~18–20px tall, ~70% opacity.
+- Sponsor logo (`public/brand/finaira-logo-white.png` dark / `finaira-logo.png` light) appears **only** in the footer "Co-supervised by", ~18–20px tall, ~70% opacity.
 
 ## Workflow
 - Per page: build → run → Playwright screenshots → self-review against design spec + web-design-guidelines → fix → commit.

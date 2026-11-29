@@ -84,7 +84,7 @@ After one page, the viewer reads every chart in the same way: *indigo is what ne
 │  Data & univ.│                                                                        │
 │  Methodology │ ─────────────────────────────────────────────────────────────────────  │
 │ ─────────    │  © 2026 Market Intelligence & Advisory    Methodology  Data notes      │
-│ Watchlists   │                                           Sponsored by [finaira logo]  │
+│ Watchlists   │                                       Co-supervised by [finaira logo]  │
 │ Alerts       │                                                                        │
 │ « collapse   │                                                                        │
 └──────────────┴──────────────────────────────────────────────────────────────────────┘

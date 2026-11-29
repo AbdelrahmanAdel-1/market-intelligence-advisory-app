@@ -4,7 +4,7 @@ _Last updated: 29 Nov 2026. All phases (0–4) are complete and committed; the w
 
 ## 🔎 Status (read first when resuming)
 - **The user has reviewed every page** (3.1–3.10) and requested no changes to them. They are preparing a meeting to present the app, using `README.md` (§3 walkthrough, §5 page guide).
-- Post-review changes the user asked for: Phase 4, the README, and a **sticky footer** (always visible at the bottom of the viewport; `components/shell/footer.tsx`, commit `78ff054`).
+- Post-review changes the user asked for: Phase 4, the README, a **sticky footer** (always visible at the bottom of the viewport; `components/shell/footer.tsx`, commit `78ff054`), and the footer label changed from "Sponsored by" to "Co-supervised by" Finaira.
 - Sign-in is a demo: any well-formed email and any non-empty password work (for example `analyst@demo.example` / `demo`), and "Continue with SSO" signs in with one click. Pages are not gated.
 - To resume: `npm run build && npx next start -p 3100`, then http://localhost:3100. Run `npm run audit` against the running server after UI changes (expects all checks to pass).
 - Likely next work: connecting the real data-layer exports (security master, prices, membership) or the FastAPI backend (`DATA_SOURCE=http`, README §7). Ask the user before starting.

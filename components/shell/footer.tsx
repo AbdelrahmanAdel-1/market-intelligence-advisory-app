@@ -7,7 +7,7 @@ import finairaLight from "@/public/brand/finaira-logo.png";
 function SponsorLogo() {
   return (
     <span className="flex items-center gap-2 text-[12px] text-muted-foreground">
-      Sponsored by
+      Co-supervised by
       <Image src={finairaLight} alt="Finaira" height={18} className="h-[18px] w-auto opacity-70 dark:hidden" />
       <Image src={finairaDark} alt="Finaira" height={18} className="hidden h-[18px] w-auto opacity-70 dark:block" />
     </span>
