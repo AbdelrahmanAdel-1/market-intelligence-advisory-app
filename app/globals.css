@@ -25,7 +25,7 @@
   --foreground: #2a2a35;
   --text-2: #3f3f4d;
   --muted-foreground: #6a6a7a;
-  --subtle: #8a8aa0;
+  --subtle: #6a6a7b; /* brand #8a8aa0 darkened to reach 4.6:1 on white (WCAG AA) */
 
   /* brand */
   --primary: #5e6bff;
@@ -33,17 +33,18 @@
   --primary-pressed: #3f4bd8;
   --primary-foreground: #ffffff;
   --accent-light: #8e97ff;
+  --accent-ink: #4652e0; /* accent used as text: brand hover indigo, 5.3:1 on the violet tint */
   --violet: #7a3fe0;
   --link: #4652e0;
   --glow-from: #b07cff;
   --glow-to: #5e6bff;
 
   /* semantic (always paired with an icon or +/− sign) */
-  --pos: #1a8f62;
+  --pos: #167a53; /* brand #1a8f62 darkened for AA text contrast on tinted surfaces */
   --pos-bg: #e3f6ee;
   --neg: #c92b44;
   --neg-bg: #ffe8ec;
-  --warn: #a86a12;
+  --warn: #975f10; /* brand #a86a12 darkened for AA text contrast on --warn-bg */
   --warn-bg: #fff2dc;
 
   /* chart roles — validated with the dataviz palette validator (light, #fff) */
@@ -107,10 +108,11 @@
   --foreground: #ffffff;
   --text-2: #e6e6ee;
   --muted-foreground: #9a9ab0;
-  --subtle: #6e6e84;
+  --subtle: #8b8b9d; /* lightened from #6e6e84 to reach 4.6:1 on dark surfaces */
 
   --primary-foreground: #ffffff;
   --link: #8e97ff;
+  --accent-ink: #8e97ff;
 
   --pos: #3dbe8b;
   --pos-bg: #11291f;
@@ -151,6 +153,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-pressed: var(--primary-pressed);
   --color-accent-light: var(--accent-light);
+  --color-accent-ink: var(--accent-ink);
   --color-violet: var(--violet);
   --color-link: var(--link);
   --color-pos: var(--pos);

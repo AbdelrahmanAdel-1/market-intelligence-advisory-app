@@ -1,6 +1,6 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. Phase 3 complete: 3.8–3.10 built, each after the user said "next" (no feedback given yet on any page). Server runs on port 3100 (`next start`)._
+_Last updated: 29 Nov 2026. The user reviewed all Phase 3 pages (no changes requested). Phase 4 is complete and the README is written._ Server runs on port 3100 (`next start`)._
 
 ## 🔎 Review status (read first when resuming)
 - **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
@@ -38,7 +38,15 @@ _Last updated: 29 Nov 2026. Phase 3 complete: 3.8–3.10 built, each after the u
   - Watchlists: list tabs, create/rename/delete, add-company combobox, rows with price sparkline (amber), rank of N, change since the previous rebalance, PASS news, last article. Also: Ctrl K → type a ticker → "Add/Remove X to/from <list>", and a Watch ☆ dropdown in the company detail header.
   - Alerts: rank move / negative shock / new PASS rules, scope all or a watchlist, in-app/email checkboxes, on/paused switch, and an illustrative "would have fired for N companies" preview at the as-of rebalance. Default thresholds are 30 places and −0.8, because generated ranks are volatile (|Δrank| median 11, p90 39; shock p10 ≈ −0.8).
   - Settings: profile (demo), theme (Dark/Light/System), workspace, active data adapter (from `DATA_SOURCE`/`API_BASE_URL`), shortcuts, clear local data.
-- ⏭ **Next:** Phase 4 (loading/empty/error states, responsiveness below 820px, accessibility, performance, README). All Phase 3 pages still await the user's review, starting with Model comparison.
+- ✅ **Phase 4** (29 Nov 2026):
+  - `scripts/audit.mjs` (`npm run audit`): per route, horizontal overflow, console errors and axe-core WCAG 2.2 A/AA. **All 84 checks pass** (14 routes × 390/820/1280 × dark/light).
+  - Contrast: light `--pos` #167A53, `--warn` #975F10, `--subtle` #6A6A7B; dark `--subtle` #8B8B9D; a new `--accent-ink` token for accent-as-text (the trend line keeps `--accent-light`). Primary buttons rest on `--primary-hover` #4652E0, and labels inside amber/teal fills use dark ink. This deviates slightly from the brand hex values, for AA compliance.
+  - Names include the visible text (workspace, account, search, Watch); scroll regions are focusable named regions; role="img" added where aria-label sat on a div; the heatmap is role="group" (it contains links); the News company combobox is labelled.
+  - States: `app/(app)/error.tsx` (Next 16 API: `error: unknown`, `retry()`; tested against an unreachable FastAPI), `app/not-found.tsx`, `app/global-error.tsx`.
+  - Fixes: Watchlists phone overflow (grid-cols-1); PageHeader wraps the badge below the title on phones; ThemeProvider `enableSystem` (the Settings "System" option didn't follow the OS before).
+  - Performance measured: LCP 100–300 ms (company detail ~660 ms), JS 225–455 KB gz. Company detail HTML is ~150 KB gz because Next embeds both the PPR shell payload and the resumed payload; left as is.
+- ✅ **README.md**: setup, real vs illustrative, a 10-minute meeting walkthrough, a section-by-section guide to every page, architecture, the FastAPI switch with endpoints, data prep, quality results and limitations.
+- ⏭ **Next:** whatever the user asks after the meeting (for example connecting real data-layer exports, or the FastAPI backend).
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
@@ -61,7 +69,7 @@ _Last updated: 29 Nov 2026. Phase 3 complete: 3.8–3.10 built, each after the u
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
 | 3 · Pages | ✅ 3.1–3.10 done (awaiting the user's review) |
-| 4 · Polish + README | ⏳ Not started |
+| 4 · Polish + README | ✅ Done |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
 1. Prices, the EGX30 index, membership and sectors are **illustrative** (no data-layer exports in the repo yet).

@@ -107,7 +107,7 @@ const columns = helper.columns([
     header: "Portfolio",
     cell: (c) =>
       c.getValue() ? (
-        <span className="inline-flex items-center gap-1 rounded-sm bg-tint-violet px-1.5 py-px text-[11px] font-medium text-accent-light">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-tint-violet px-1.5 py-px text-[11px] font-medium text-accent-ink">
           <Briefcase className="size-3" aria-hidden />
           Portfolio
         </span>
@@ -316,7 +316,7 @@ export function RankingsGrid({
                 <Fragment key={row.id}>
                   {cutoff && (
                     <tr aria-hidden>
-                      <td colSpan={cells.length} className="border-y border-dashed border-primary/50 bg-surface-1 px-3 py-1.5 text-[12px] font-medium text-accent-light">
+                      <td colSpan={cells.length} className="border-y border-dashed border-primary/50 bg-surface-1 px-3 py-1.5 text-[12px] font-medium text-accent-ink">
                         <span className="sticky left-3">Portfolio cut-off (K = {k})</span>
                       </td>
                     </tr>

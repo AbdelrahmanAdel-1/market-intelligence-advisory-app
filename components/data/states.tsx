@@ -17,7 +17,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn("brand-glow flex flex-col items-center justify-center gap-3 px-6 py-14 text-center", className)}>
-      <span className="grid size-11 place-items-center rounded-lg border border-border bg-surface-2 text-accent-light">
+      <span className="grid size-11 place-items-center rounded-lg border border-border bg-surface-2 text-accent-ink">
         <Icon className="size-5" aria-hidden />
       </span>
       <h3 className="text-[15px] font-semibold">{title}</h3>

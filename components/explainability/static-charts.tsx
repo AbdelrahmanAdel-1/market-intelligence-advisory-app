@@ -74,10 +74,11 @@ export function ShareBars({ rows }: { rows: ExplainabilityResult["groupShare"] }
             <TooltipTrigger asChild>
               <div
                 tabIndex={0}
+                role="img"
                 className="flex h-7 gap-[2px] rounded-[4px] outline-offset-2"
                 aria-label={`${r.label}: price ${pct(r.price, 0)}, news ${pct(r.news, 0)}`}
               >
-                <span className="flex items-center rounded-[4px] pl-2 text-[12px] font-semibold text-on-series" style={{ width: `${r.price * 100}%`, background: GROUP_COLOR.price }}>
+                <span className="flex items-center rounded-[4px] pl-2 text-[12px] font-semibold text-[#0e0e14]" style={{ width: `${r.price * 100}%`, background: GROUP_COLOR.price }}>
                   <span className="num">{pct(r.price, 0)}</span>
                 </span>
                 <span className="flex items-center rounded-[4px] pl-2 text-[12px] font-semibold text-on-series" style={{ width: `${r.news * 100}%`, background: GROUP_COLOR.news }}>
@@ -124,7 +125,7 @@ function AblationFacet({ rows, metric, label, digits }: { rows: AblationRow[]; m
               <li key={r.group} className="h-9">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div tabIndex={0} className="relative h-full cursor-default rounded-sm outline-offset-1 hover:bg-surface-2/70" aria-label={`${r.label}, ${label}: ${fmt(i.value)} (95% CI ${ciRange(i.lo, i.hi, fmt)})`}>
+                    <div tabIndex={0} role="img" className="relative h-full cursor-default rounded-sm outline-offset-1 hover:bg-surface-2/70" aria-label={`${r.label}, ${label}: ${fmt(i.value)} (95% CI ${ciRange(i.lo, i.hi, fmt)})`}>
                       <span aria-hidden className="absolute top-1/2 h-[2px] -translate-y-1/2 rounded-full" style={{ left: pos(i.lo), width: `calc(${pos(i.hi)} - ${pos(i.lo)})`, background: GROUP_COLOR[r.kind] }} />
                       <span
                         aria-hidden

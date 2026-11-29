@@ -47,7 +47,7 @@ const BOTH = "var(--subtle)";
 
 export function ArchitectureDiagram() {
   return (
-    <div className="relative overflow-x-auto">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Architecture diagram, scrollable">
       <svg viewBox="0 0 1000 500" className="block h-auto w-full min-w-[700px]" role="img" aria-labelledby="arch-title arch-desc">
         <title id="arch-title">System architecture</title>
         <desc id="arch-desc">

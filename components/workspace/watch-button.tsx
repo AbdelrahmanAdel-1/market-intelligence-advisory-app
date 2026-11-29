@@ -28,10 +28,10 @@ export function WatchButton({ ticker }: { ticker: string }) {
             "inline-flex h-8 items-center gap-1.5 rounded-lg border bg-surface-1 px-3 text-[13px] font-medium hover:border-border-strong",
             watched ? "border-primary/60 text-foreground" : "border-border text-text-2",
           )}
-          aria-label={watched ? `${ticker} is in ${inLists.length} watchlist${inLists.length === 1 ? "" : "s"}. Change` : `Add ${ticker} to a watchlist`}
         >
-          <Star className={cn("size-4", watched && "fill-current text-accent-light")} aria-hidden />
+          <Star className={cn("size-4", watched && "fill-current text-accent-ink")} aria-hidden />
           {watched ? "Watching" : "Watch"}
+          <span className="sr-only">{watched ? ` ${ticker}: in ${inLists.length} watchlist${inLists.length === 1 ? "" : "s"}` : ` ${ticker}`}</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">

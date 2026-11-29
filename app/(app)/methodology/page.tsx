@@ -152,7 +152,7 @@ export default function MethodologyPage() {
         </Panel>
 
         <Panel id="choices" className="col-span-12" title="Key choices" description="What was chosen for each part of the system, and why.">
-          <div className="relative overflow-x-auto">
+          <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Key choices table, scrollable">
             <table className="w-full min-w-[640px] text-dense">
               <caption className="sr-only">Design decisions, the choice made and the reason</caption>
               <thead>

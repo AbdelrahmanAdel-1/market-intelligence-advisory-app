@@ -56,10 +56,10 @@ function NavLink({ item, active, collapsed, search, onNavigate }: { item: NavIte
       )}
     >
       {active && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-primary" />}
-      <Icon className={cn("size-[18px] shrink-0", active ? "text-accent-light" : "text-subtle group-hover:text-muted-foreground")} />
+      <Icon className={cn("size-[18px] shrink-0", active ? "text-accent-ink" : "text-subtle group-hover:text-muted-foreground")} />
       {!collapsed && <span className="truncate">{item.label}</span>}
       {!collapsed && item.core && (
-        <span className="ml-auto flex shrink-0 items-center text-accent-light" title="Core research view">
+        <span className="ml-auto flex shrink-0 items-center text-accent-ink" title="Core research view">
           <Sparkle className="size-3.5 fill-current" aria-hidden />
           <span className="sr-only">(core research view)</span>
         </span>

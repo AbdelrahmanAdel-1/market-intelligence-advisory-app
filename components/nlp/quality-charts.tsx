@@ -106,7 +106,7 @@ export function RiskCoverage({ curve, tau: configured, target }: { curve: NlpQua
               label={{ value: "Coverage (share of records kept)", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }}
             />
             <YAxis dataKey="risk" domain={[0, "auto"]} tickFormatter={(v: number) => pct(v, 0)} tick={AXIS.tick} stroke="transparent" tickLine={false} width={PLOT_LEFT} />
-            <ReferenceLine y={1 - target} stroke="var(--primary)" strokeDasharray="4 3" label={{ value: `risk at precision ${num(target, 2)}`, position: "insideTopRight", fill: "var(--accent-light)", fontSize: 11 }} />
+            <ReferenceLine y={1 - target} stroke="var(--primary)" strokeDasharray="4 3" label={{ value: `risk at precision ${num(target, 2)}`, position: "insideTopRight", fill: "var(--accent-ink)", fontSize: 11 }} />
             <Tooltip
               isAnimationActive={false}
               cursor={{ stroke: "var(--border-strong)" }}

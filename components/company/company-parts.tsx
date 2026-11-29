@@ -38,7 +38,7 @@ export function EventTimeline({ events, from, to }: { events: Ev[]; from: string
     if (d.getTime() >= t0 && d.getTime() <= t1 - 45 * 86_400_000 && d.getUTCMonth() % 6 === 0) months.push(d.toISOString().slice(0, 10));
   }
   return (
-    <div className="relative overflow-x-auto">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Event timeline, scrollable">
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full min-w-[860px]" role="img" aria-label={`${events.length} PASS events by type. Use the table view for the list.`}>
       {types.map((type, i) => (
         <g key={type}>

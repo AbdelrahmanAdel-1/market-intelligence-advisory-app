@@ -59,7 +59,7 @@ export function GaugeRow({ label, value, threshold, comparator, format, conditio
       <div className="min-w-0">
         {/* threshold label sits above its marker; the value and CI are read on the right */}
         <div className="num relative h-4 text-[11px]">
-          <span className="absolute -translate-x-1/2 font-medium whitespace-nowrap text-accent-light" style={{ left: pos(threshold) }}>
+          <span className="absolute -translate-x-1/2 font-medium whitespace-nowrap text-accent-ink" style={{ left: pos(threshold) }}>
             {comparator === ">=" ? "≥" : "≤"} {fmt(threshold)}
           </span>
         </div>
@@ -152,7 +152,7 @@ export function RouteSplit({ total }: { total: NlpQualityResult["routes"]["total
       {(["PASS", "REVIEW", "REJECT"] as const).map((k) => {
         const share = total[k] / n;
         return (
-          <span key={k} className="flex items-center rounded-[4px] pl-2 text-[12px] font-semibold text-on-series" style={{ width: `${share * 100}%`, background: ROUTE_STYLE[k].color }}>
+          <span key={k} className={cn("flex items-center rounded-[4px] pl-2 text-[12px] font-semibold", k === "PASS" ? "text-[#0e0e14]" : "text-on-series")} style={{ width: `${share * 100}%`, background: ROUTE_STYLE[k].color }}>
             {share >= 0.08 && <span className="num">{pct(share, 0)}</span>}
           </span>
         );

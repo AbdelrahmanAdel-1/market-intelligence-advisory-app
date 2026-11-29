@@ -69,7 +69,7 @@ async function Quality() {
       </Panel>
 
       <Panel id="qwen" className="col-span-12 xl:col-span-5" title="Event extraction (Qwen), per field" description="Agreement with gold labels against human parity (agreement between two annotators)." provenance={provenance}>
-        <div className="relative overflow-x-auto">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Qwen per-field table, scrollable">
           <table className="w-full min-w-[340px] text-dense">
             <caption className="sr-only">Qwen per-field agreement with 95% CI and human parity</caption>
             <thead>

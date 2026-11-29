@@ -94,7 +94,7 @@ function CompanyCombobox({ value, onChange, companies }: { value: string; onChan
                 >
                   <span className="num w-12 shrink-0 font-semibold">{c.value}</span>
                   <span className="min-w-0 flex-1 truncate">{c.label}</span>
-                  {c.value === value && <Check className="size-4 text-accent-light" aria-label="Selected" />}
+                  {c.value === value && <Check className="size-4 text-accent-ink" aria-label="Selected" />}
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -181,7 +181,7 @@ export function NewsFilters({
         </Field>
         <p className="mt-1 text-[11px] leading-4 text-subtle">Press Enter. Ignores diacritics and alef, ya and ta-marbuta variants.</p>
       </div>
-      <Field label="Company">
+      <Field label="Company" htmlFor="f-company">
         <CompanyCombobox value={values.company} onChange={(v) => apply({ company: v })} companies={companies} />
       </Field>
       <Field label="Source" htmlFor="f-source">
@@ -217,7 +217,7 @@ export function NewsFilters({
         <NativeSelect id="f-route" value={values.route} onChange={(v) => apply({ route: v })} options={routes} all="Any route" />
       </Field>
       <div className="flex items-center gap-3 sm:col-span-2 lg:col-span-4 xl:col-span-1">
-        <button type="submit" className="h-8 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary-hover">
+        <button type="submit" className="h-8 rounded-lg bg-primary-hover px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary-pressed">
           Search
         </button>
         {active && (

@@ -40,7 +40,7 @@ export function MetricsTable({ bt }: { bt: BacktestResult }) {
   };
 
   return (
-    <div className="relative -mx-1 overflow-x-auto px-1">
+    <div className="relative -mx-1 overflow-x-auto px-1" tabIndex={0} role="region" aria-label="Metrics table, scrollable">
       <table className="w-full min-w-[400px] text-dense">
         <caption className="sr-only">Backtest metrics per strategy, and the news effect (Quant+NLP minus Quant-only) with 95% bootstrap confidence intervals</caption>
         <thead>

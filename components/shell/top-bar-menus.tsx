@@ -87,16 +87,16 @@ export function WorkspaceSwitcher() {
         <button
           type="button"
           className="flex h-8 max-w-[220px] items-center gap-2 rounded-lg px-2 text-left text-[13px] hover:bg-surface-2"
-          aria-label={`Workspace: ${current.name}. Switch workspace`}
         >
-          <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-md bg-tint-violet text-[11px] font-semibold text-accent-light">
+          <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-md bg-tint-violet text-[11px] font-semibold text-accent-ink">
             {current.name
               .split(" ")
               .slice(0, 2)
               .map((w) => w[0])
               .join("")}
           </span>
-          <span className="hidden truncate font-medium 2xl:inline">{current.name}</span>
+          <span className="sr-only">Workspace: </span>
+          <span className="sr-only truncate font-medium 2xl:not-sr-only">{current.name}</span>
           <ChevronsUpDown className="size-3.5 shrink-0 text-subtle" />
         </button>
       </DropdownMenuTrigger>
@@ -109,7 +109,7 @@ export function WorkspaceSwitcher() {
               <span>{w.name}</span>
               <span className="text-[12px] text-muted-foreground">{w.plan}</span>
             </span>
-            {w.id === current.id && <Check className="ml-auto size-4 text-accent-light" aria-label="Current workspace" />}
+            {w.id === current.id && <Check className="ml-auto size-4 text-accent-ink" aria-label="Current workspace" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -126,9 +126,9 @@ export function UserMenu() {
         <button
           type="button"
           className="grid size-8 place-items-center rounded-full bg-surface-3 text-[12px] font-semibold text-text-2 hover:ring-2 hover:ring-border-strong"
-          aria-label="Account menu"
         >
-          DA
+          <span aria-hidden>DA</span>
+          <span className="sr-only">Account menu</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

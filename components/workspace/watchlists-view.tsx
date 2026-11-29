@@ -53,7 +53,7 @@ export function WatchlistsView({ summaries }: { summaries: WatchSummaries }) {
   const rows = current ? current.tickers.map((t) => byTicker.get(t)).filter((r): r is WatchSummary => r != null) : [];
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <nav aria-label="Watchlists" className="flex flex-wrap gap-1">
           {lists.map((l) => (

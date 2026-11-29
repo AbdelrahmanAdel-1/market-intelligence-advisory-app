@@ -81,7 +81,7 @@ export function AlertsView({ summaries }: { summaries: WatchSummaries }) {
           return (
             <article key={rule.id} aria-label={sentence(rule)} className={cn("rounded-lg border border-border bg-surface-1", !rule.enabled && "opacity-70")}>
               <div className="flex flex-wrap items-start gap-x-4 gap-y-3 p-5 pb-4">
-                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-md border border-border bg-surface-2 text-accent-light">
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-md border border-border bg-surface-2 text-accent-ink">
                   <K.icon className="size-4" />
                 </span>
                 <div className="min-w-[min(100%,16rem)] flex-1">

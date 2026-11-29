@@ -42,7 +42,7 @@ export function ThemeChoice() {
               {o.label}
               {o.note && <span className="ml-1.5 text-caption text-muted-foreground">{o.note}</span>}
             </span>
-            {current === o.id && <Check className="size-4 text-accent-light" aria-hidden />}
+            {current === o.id && <Check className="size-4 text-accent-ink" aria-hidden />}
           </label>
         ))}
       </div>
@@ -63,7 +63,7 @@ export function WorkspaceChoice() {
               <span className="block font-medium">{w.name}</span>
               <span className="block text-caption text-muted-foreground">{w.plan}</span>
             </span>
-            {id === w.id && <Check className="size-4 text-accent-light" aria-hidden />}
+            {id === w.id && <Check className="size-4 text-accent-ink" aria-hidden />}
           </label>
         ))}
       </div>
@@ -90,7 +90,8 @@ export function LocalData() {
         Clearing restores the demo defaults in every workspace.
       </p>
       <Button
-        variant="destructive"
+        variant="outline"
+        className="text-neg hover:text-neg"
         onClick={() => {
           if (window.confirm("Clear all watchlists and alert rules stored in this browser, for every workspace? This cannot be undone.")) clearLocalData();
         }}

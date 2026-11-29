@@ -29,7 +29,7 @@ export function HeatStrip({ heat }: { heat: Heat }) {
 
   return (
     <div ref={frame} className="relative" onMouseLeave={() => setHover(null)}>
-      <div className="relative overflow-x-auto">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Sentiment heat strip, scrollable">
         <div className="min-w-[640px]" role="img" aria-label="Average PASS sentiment per sector and week; hatched cells have no PASS news. Use the table view for values.">
           {heat.rows.map((row, r) => (
             <div key={row.sector} className="grid grid-cols-[150px_1fr] items-center gap-3">

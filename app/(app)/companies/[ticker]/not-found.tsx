@@ -10,7 +10,7 @@ export default function CompanyNotFound() {
         icon={SearchX}
         title="No company with that ticker"
         action={
-          <Link href="/companies" className="inline-flex h-8 items-center rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary-hover">
+          <Link href="/companies" className="inline-flex h-8 items-center rounded-lg bg-primary-hover px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary-pressed">
             Browse all companies
           </Link>
         }

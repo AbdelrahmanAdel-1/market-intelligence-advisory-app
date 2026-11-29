@@ -81,7 +81,7 @@ export function CoverageHeatmap({ coverage, asOf }: { coverage: CoverageResult; 
 
       <div ref={frame} className="relative" onMouseLeave={() => setHover(null)}>
         <div className="relative overflow-x-auto">
-          <div className="min-w-[660px]" role="img" aria-label={`Articles per company and month (${MODES.find((m) => m.id === mode)!.label.toLowerCase()}); blank cells have no articles. Use the table view for values.`}>
+          <div className="min-w-[660px]" role="group" aria-label={`Articles per company and month (${MODES.find((m) => m.id === mode)!.label.toLowerCase()}); blank cells have no articles. Use the table view for values.`}>
             {shown.map((row, r) => (
               <div key={row.ticker} className="grid grid-cols-[164px_1fr_44px] items-center gap-3 hover:bg-surface-2/60">
                 <span className="flex min-w-0 items-baseline gap-2 py-[1px]">

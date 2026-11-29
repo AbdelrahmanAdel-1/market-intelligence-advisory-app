@@ -14,7 +14,7 @@ export function Swimlane({ columns, lanes }: { columns: ReviewColumn[]; lanes: {
   ] as const;
 
   return (
-    <div className="relative overflow-x-auto">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Members per review, scrollable">
       <table className="w-full min-w-[760px] table-fixed border-separate border-spacing-x-1 text-dense">
         <caption className="sr-only">Index members per review, with entries and exits against the previous review</caption>
         <colgroup>

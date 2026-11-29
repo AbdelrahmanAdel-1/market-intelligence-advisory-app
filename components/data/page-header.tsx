@@ -17,7 +17,8 @@ export function PageHeader({
 }) {
   return (
     <div className={cn("mb-6 flex flex-wrap items-start gap-x-6 gap-y-3", className)}>
-      <div className="min-w-0 flex-1">
+      {/* A minimum width makes the provenance badge wrap below the title on phones instead of squeezing it. */}
+      <div className="min-w-[min(100%,22rem)] flex-1">
         <h1 className="text-page font-semibold tracking-[-0.015em] text-foreground">{title}</h1>
         {description && <p className="mt-1 max-w-[72ch] text-body text-muted-foreground">{description}</p>}
       </div>

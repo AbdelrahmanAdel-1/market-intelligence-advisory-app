@@ -42,7 +42,6 @@ export function CommandPalette({ companies }: { companies: PaletteCompany[] }) {
         type="button"
         onClick={() => setOpen(true)}
         className="flex h-8 w-full min-w-9 max-w-[280px] items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-[13px] text-muted-foreground hover:border-border-strong hover:text-foreground"
-        aria-label="Search companies and pages"
       >
         <Search className="size-4 text-subtle" />
         <span className="truncate">Search companies, pages…</span>
@@ -86,7 +85,7 @@ export function CommandPalette({ companies }: { companies: PaletteCompany[] }) {
                           setOpen(false);
                         }}
                       >
-                        <Star className={has ? "size-4 fill-current text-accent-light" : "size-4 text-subtle"} />
+                        <Star className={has ? "size-4 fill-current text-accent-ink" : "size-4 text-subtle"} />
                         <span className="truncate">
                           {has ? "Remove" : "Add"} <span className="num font-semibold">{c.ticker}</span> {has ? "from" : "to"} {l.name}
                         </span>
