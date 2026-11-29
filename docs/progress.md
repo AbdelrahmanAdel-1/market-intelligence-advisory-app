@@ -1,6 +1,6 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. 3.8 Data & universe and 3.9 Methodology built, each after the user said "next" (no feedback given yet on 3.1–3.9). Server runs on port 3100 (`next start`)._
+_Last updated: 29 Nov 2026. Phase 3 complete: 3.8–3.10 built, each after the user said "next" (no feedback given yet on any page). Server runs on port 3100 (`next start`)._
 
 ## 🔎 Review status (read first when resuming)
 - **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
@@ -31,7 +31,14 @@ _Last updated: 29 Nov 2026. 3.8 Data & universe and 3.9 Methodology built, each 
   - Three levels (each links to its page), the 8 rules (numbered, "Protects against …"), the Al-Ofoq stepper (Arabic reconstructed from the PDF's reversed text; panel tagged Illustrative as an invented example), "What counts as an answer", Key choices table.
   - Copy lives in `components/methodology/content.ts`, taken from the overview doc.
   - Gotcha: SVG collapses leading spaces; indent continuation lines by x offset.
-- ⏭ **Next:** 3.10 Product shell (sign-in, workspace switcher, watchlists, alerts, settings). Model comparison feedback is still outstanding.
+- ✅ **3.10 Product shell**, checked at 1280px and 820px, dark and light (no overflow, no console errors); every flow tested with Playwright.
+  - New data function `getWatchSummaries(asOf, model)` (schema, interface, mock, http `/v1/watch-summaries`, cached index fn): per company 60 closes up to as-of, Quant+NLP rank now and at the previous rebalance, sentiment shock (null = no PASS news), PASS records since the previous rebalance, last article session ≤ as-of (real). Same "≤ rebalance session" convention as the snapshot.
+  - `lib/local-store.ts`: per-workspace localStorage (`mia.watchlists.<ws>`, `mia.alerts.<ws>`) via useSyncExternalStore, guarded reads/writes with an in-memory fallback, seeded defaults per demo workspace, `clearLocalData()`.
+  - `/sign-in` (outside the shell, card on the glow): mock auth server actions (`app/sign-in/actions.ts`), Zod-validated, sets an httpOnly `mia_session` cookie, `?next=` limited to same-site paths. SSO button signs in as a demo user. Sign out in the user menu is a server action. **Routes are not gated**, so reviewers can open any page directly.
+  - Watchlists: list tabs, create/rename/delete, add-company combobox, rows with price sparkline (amber), rank of N, change since the previous rebalance, PASS news, last article. Also: Ctrl K → type a ticker → "Add/Remove X to/from <list>", and a Watch ☆ dropdown in the company detail header.
+  - Alerts: rank move / negative shock / new PASS rules, scope all or a watchlist, in-app/email checkboxes, on/paused switch, and an illustrative "would have fired for N companies" preview at the as-of rebalance. Default thresholds are 30 places and −0.8, because generated ranks are volatile (|Δrank| median 11, p90 39; shock p10 ≈ −0.8).
+  - Settings: profile (demo), theme (Dark/Light/System), workspace, active data adapter (from `DATA_SOURCE`/`API_BASE_URL`), shortcuts, clear local data.
+- ⏭ **Next:** Phase 4 (loading/empty/error states, responsiveness below 820px, accessibility, performance, README). All Phase 3 pages still await the user's review, starting with Model comparison.
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
@@ -53,7 +60,7 @@ _Last updated: 29 Nov 2026. 3.8 Data & universe and 3.9 Methodology built, each 
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.9 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality, Data & universe, Methodology); 3.10 still to build |
+| 3 · Pages | ✅ 3.1–3.10 done (awaiting the user's review) |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:

@@ -441,6 +441,35 @@ export const NlpQualityResult = z.object({
 });
 export type NlpQualityResult = z.infer<typeof NlpQualityResult>;
 
+// ── watchlists and alerts ───────────────────────────────────────────────────
+/** One company at a rebalance, for watchlist rows and alert previews (point-in-time). */
+export const WatchSummary = z.object({
+  ticker: Ticker,
+  name: z.string(),
+  nameAr: z.string().nullable(),
+  /** Closes for the last ~60 sessions up to the as-of date (illustrative prices). */
+  closes: z.array(z.number()),
+  /** Quant+NLP rank at the as-of rebalance; null when not an EGX100 member that day. */
+  rank: z.number().int().nullable(),
+  /** Rank at the previous rebalance; null when not a member then (or no previous rebalance). */
+  rankPrev: z.number().int().nullable(),
+  /** Sentiment shock at the as-of date from PASS records; null when there is no PASS news (not 0). */
+  sentShock: z.number().nullable(),
+  /** PASS article–company records in sessions after the previous rebalance, up to the as-of date. */
+  passSincePrev: z.number().int(),
+  /** Latest session with a linked article on or before the as-of date (real). */
+  lastNewsSession: IsoDate.nullable(),
+});
+export type WatchSummary = z.infer<typeof WatchSummary>;
+
+export const WatchSummaries = z.object({
+  asOf: IsoDate,
+  prevAsOf: IsoDate.nullable(),
+  members: z.number().int(),
+  rows: z.array(WatchSummary),
+});
+export type WatchSummaries = z.infer<typeof WatchSummaries>;
+
 // ── data & universe ─────────────────────────────────────────────────────────
 export const UniverseResult = z.object({
   reviews: z.array(

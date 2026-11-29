@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Star } from "lucide-react";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { toggleTicker, useWatchlists } from "@/lib/local-store";
 import { NAV_GROUPS, WORKSPACE_NAV } from "./nav";
 
 export interface PaletteCompany {
@@ -15,7 +16,9 @@ export interface PaletteCompany {
 
 export function CommandPalette({ companies }: { companies: PaletteCompany[] }) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const router = useRouter();
+  const { lists, setLists } = useWatchlists();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -48,7 +51,7 @@ export function CommandPalette({ companies }: { companies: PaletteCompany[] }) {
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Jump to a company or a page">
         {/* cmdk needs its <Command> root (store context); this shadcn CommandDialog doesn't add one. */}
         <Command>
-          <CommandInput placeholder="Ticker, English or Arabic name, or page…" />
+          <CommandInput placeholder="Ticker, English or Arabic name, or page…" value={query} onValueChange={setQuery} />
           <CommandList>
             <CommandEmpty>No company or page matches. Try a ticker such as COMI.</CommandEmpty>
             <CommandGroup heading="Companies">
@@ -68,6 +71,31 @@ export function CommandPalette({ companies }: { companies: PaletteCompany[] }) {
                 </CommandItem>
               ))}
             </CommandGroup>
+            {/* Watchlist actions appear once a search is typed, so the empty palette stays short. */}
+            {query.trim().length >= 2 && lists.length > 0 && (
+              <CommandGroup heading="Watchlists">
+                {lists.flatMap((l) =>
+                  companies.map((c) => {
+                    const has = l.tickers.includes(c.ticker);
+                    return (
+                      <CommandItem
+                        key={`${l.id}-${c.ticker}`}
+                        value={`watch ${c.ticker} ${c.nameEn ?? ""} ${c.nameAr ?? ""} ${l.name}`}
+                        onSelect={() => {
+                          setLists(toggleTicker(lists, l.id, c.ticker)[0]);
+                          setOpen(false);
+                        }}
+                      >
+                        <Star className={has ? "size-4 fill-current text-accent-light" : "size-4 text-subtle"} />
+                        <span className="truncate">
+                          {has ? "Remove" : "Add"} <span className="num font-semibold">{c.ticker}</span> {has ? "from" : "to"} {l.name}
+                        </span>
+                      </CommandItem>
+                    );
+                  }),
+                )}
+              </CommandGroup>
+            )}
             <CommandGroup heading="Pages">
               {[...NAV_GROUPS.flatMap((g) => g.items), ...WORKSPACE_NAV].map((item) => (
                 <CommandItem key={item.href} value={`page ${item.label}`} onSelect={() => go(item.href)}>

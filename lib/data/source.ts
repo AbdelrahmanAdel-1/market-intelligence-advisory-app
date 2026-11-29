@@ -28,6 +28,7 @@ import type {
   RankingSnapshot,
   ShapWaterfall,
   UniverseResult,
+  WatchSummaries,
 } from "./schemas";
 
 export interface Envelope<T> {
@@ -66,6 +67,7 @@ export interface DataSource {
   getRankMovers(query: RankingQuery & { limit: number }): Promise<Envelope<RankMover[]>>;
   getExplainability(model: ModelId, measure: "shap" | "gain"): Promise<Envelope<ExplainabilityResult>>;
   getShapWaterfall(ticker: string, asOf: string, model: ModelId): Promise<Envelope<ShapWaterfall> | null>;
+  getWatchSummaries(asOf: string, model: ModelId): Promise<Envelope<WatchSummaries>>;
 
   // trust
   getNlpQuality(): Promise<Envelope<NlpQualityResult>>;

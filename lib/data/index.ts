@@ -94,6 +94,12 @@ export async function getNlpQuality() {
   return source.getNlpQuality();
 }
 
+export async function getWatchSummaries(asOf: string, model: ModelId) {
+  "use cache";
+  cacheLife("hours");
+  return source.getWatchSummaries(asOf, model);
+}
+
 export async function getUniverse() {
   "use cache";
   cacheLife("hours");

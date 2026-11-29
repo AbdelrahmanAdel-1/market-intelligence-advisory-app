@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/data/page-header";
+import { WatchButton } from "@/components/workspace/watch-button";
 import { Panel } from "@/components/data/panel";
 import { Delta } from "@/components/data/delta";
 import { PanelSkeleton } from "@/components/data/states";
@@ -123,11 +124,14 @@ async function Company({ params, searchParams }: { params: Promise<{ ticker: str
         }
         provenance={MIXED}
         actions={
-          row && (
-            <Link href={qs({ ticker })} className="inline-flex h-8 items-center rounded-lg border border-border bg-surface-1 px-3 text-[13px] font-medium text-text-2 hover:border-border-strong">
-              Why #{row.rankNews}?
-            </Link>
-          )
+          <>
+            <WatchButton ticker={c.ticker} />
+            {row && (
+              <Link href={qs({ ticker })} className="inline-flex h-8 items-center rounded-lg border border-border bg-surface-1 px-3 text-[13px] font-medium text-text-2 hover:border-border-strong">
+                Why #{row.rankNews}?
+              </Link>
+            )}
+          </>
         }
       />
 

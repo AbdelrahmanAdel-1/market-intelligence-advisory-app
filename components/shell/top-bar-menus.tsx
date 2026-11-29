@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { signOut } from "@/app/sign-in/actions";
 import { SidebarNav } from "./sidebar";
 
 const useMounted = () =>
@@ -149,11 +150,13 @@ export function UserMenu() {
           <Keyboard className="size-4" /> Search: Ctrl K
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/sign-in">
-            <LogOut className="size-4" /> Sign out
-          </Link>
-        </DropdownMenuItem>
+        <form action={signOut}>
+          <DropdownMenuItem asChild>
+            <button type="submit" className="w-full">
+              <LogOut className="size-4" /> Sign out
+            </button>
+          </DropdownMenuItem>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   );

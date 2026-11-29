@@ -16,6 +16,7 @@ import type {
   Provenance,
   RankMover,
   RankingSnapshot,
+  WatchSummary,
 } from "../../schemas";
 import { ArticleQuery as ArticleQuerySchema, DataQualityReport as DataQualitySchema } from "../../schemas";
 import type { DataSource, Envelope } from "../../source";
@@ -392,6 +393,48 @@ export const mockSource: DataSource = {
     const world = await getWorld();
     const data = await waterfall(world, ticker.toUpperCase(), asOf, model, urlOf);
     return data ? wrap(data, PROVENANCE.mixed) : null;
+  },
+
+  async getWatchSummaries(asOf, model) {
+    const world = await getWorld();
+    const rbs = world.rebalances;
+    const at = rbs.findIndex((r) => r.date === asOf);
+    const prevAsOf = at > 0 ? rbs[at - 1].date : null;
+    const snap = world.snapshot(asOf);
+    const rankNow = ranksOf(world.score(snap, model, "news"));
+    const rankPrev = prevAsOf ? ranksOf(world.score(world.snapshot(prevAsOf), model, "news")) : null;
+    const si = sessionIndexOnOrBefore(world.sessions, asOf);
+    const prevSi = prevAsOf ? sessionIndexOnOrBefore(world.sessions, prevAsOf) : -1;
+    const rows: WatchSummary[] = world.store.companies.map((c) => {
+      const t = c.ticker;
+      const close = world.close.get(t);
+      const recs = world.recordsByTicker.get(t) ?? [];
+      let last: string | null = null;
+      let pass = 0;
+      for (const rec of recs) {
+        const s = world.recordSession.get(rec) ?? -1;
+        if (s < 0 || s > si) continue;
+        last = world.sessions[s];
+        if (s > prevSi && rec.route === "PASS") pass++;
+      }
+      const shock = snap.raw.get(t)?.sent_shock;
+      return {
+        ticker: t,
+        name: c.nameEn ?? c.nameAr ?? t,
+        nameAr: c.nameAr ?? null,
+        closes: close && si >= 0 ? Array.from(close.slice(Math.max(0, si - 59), si + 1), (v) => round(v, 3)) : [],
+        rank: rankNow.get(t) ?? null,
+        rankPrev: rankPrev?.get(t) ?? null,
+        sentShock: typeof shock === "number" ? round(shock, 3) : null,
+        passSincePrev: pass,
+        lastNewsSession: last,
+      };
+    });
+    return wrap({ asOf, prevAsOf, members: snap.members.length, rows }, {
+      kind: "mixed",
+      note: "Last article sessions are real. Prices, ranks, PASS routing and sentiment shocks come from the seeded generator.",
+      sources: NEWS_SOURCES,
+    });
   },
 
   async getNlpQuality() {

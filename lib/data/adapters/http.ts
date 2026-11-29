@@ -46,6 +46,7 @@ export const httpSource: DataSource = {
   getRankMovers: ({ asOf, model, k, limit }) => get("/v1/rank-movers", z.array(S.RankMover), { asOf, model, k, limit }),
   getExplainability: (model, measure) => get("/v1/explainability", S.ExplainabilityResult, { model, measure }),
   getShapWaterfall: (t, asOf, model) => getOrNull(`/v1/explainability/${t}`, S.ShapWaterfall, { asOf, model }),
+  getWatchSummaries: (asOf, model) => get("/v1/watch-summaries", S.WatchSummaries, { asOf, model }),
   getNlpQuality: () => get("/v1/nlp/quality", S.NlpQualityResult),
   getUniverse: () => get("/v1/universe", S.UniverseResult),
   getCoverage: () => get("/v1/coverage", S.CoverageResult),
