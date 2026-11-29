@@ -1,6 +1,6 @@
 # Progress — Market Intelligence & Advisory
 
-_Last updated: 29 Nov 2026. 3.8 Data & universe built after the user said "next" (no feedback given yet on 3.1–3.7). Server runs on port 3100 (`next start`)._
+_Last updated: 29 Nov 2026. 3.8 Data & universe and 3.9 Methodology built, each after the user said "next" (no feedback given yet on 3.1–3.9). Server runs on port 3100 (`next start`)._
 
 ## 🔎 Review status (read first when resuming)
 - **Model comparison (3.1) has NOT been reviewed by the user yet.** They said so explicitly when pausing. Ask for their feedback on it before building further, and expect changes there.
@@ -26,7 +26,12 @@ _Last updated: 29 Nov 2026. 3.8 Data & universe built after the user said "next"
   - **Risk–coverage:** a τ range slider (the keyboard path for "draggable τ") plus click-to-select, with a live readout. It is labelled as the **G6 confidence gate only**, so its precision (0.787 at τ 0.6) doesn't look like it contradicts the full-PASS-route gauge (0.874).
   - **G1–G8 gate bars:** zero baseline, weakest gate in the warn colour.
   - **Routes:** a segmented 100% bar plus monthly stacked columns, with route icons in the legend.
-- ⏭ **Next:** 3.9 Methodology (SVG architecture diagram, the 8 build rules as a 2×4 grid, the worked Al-Ofoq example as a stepper, "What counts as an answer"). Model comparison feedback is still outstanding.
+- ✅ **3.9 Methodology** (`components/methodology/*`, static, no data calls), checked at 1280px and 820px, dark and light, no console errors.
+  - Inline SVG architecture (amber price stream, indigo news stream, grey combined; dashed = designed, not yet run; REVIEW/REJECT branch shown as never feeding features). `min-w-[700px]` inside a scroll wrapper.
+  - Three levels (each links to its page), the 8 rules (numbered, "Protects against …"), the Al-Ofoq stepper (Arabic reconstructed from the PDF's reversed text; panel tagged Illustrative as an invented example), "What counts as an answer", Key choices table.
+  - Copy lives in `components/methodology/content.ts`, taken from the overview doc.
+  - Gotcha: SVG collapses leading spaces; indent continuation lines by x offset.
+- ⏭ **Next:** 3.10 Product shell (sign-in, workspace switcher, watchlists, alerts, settings). Model comparison feedback is still outstanding.
 - Recharts 3 gotcha: on a numeric-x LineChart, `onClick`'s `activeLabel` / `activeTooltipIndex` didn't map reliably. Compute the value from the click position over the plot area instead (see `RiskCoverage`).
 - New shared pieces:
   - `components/data/route-chip.tsx`
@@ -48,7 +53,7 @@ _Last updated: 29 Nov 2026. 3.8 Data & universe built after the user said "next"
 | 0 · Inspect data, CLAUDE.md, git | ✅ Done |
 | 1 · Design spec (`docs/design-spec.md`) | ✅ Done and approved |
 | 2 · Scaffold: tokens, shell, data prep, data layer | ✅ Done and screenshot-verified |
-| 3 · Pages | 🟡 3.1–3.8 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality, Data & universe); 3.9–3.10 still to build |
+| 3 · Pages | 🟡 3.1–3.9 done (Model comparison, Explainability, Overview, Rankings, Companies, News, NLP quality, Data & universe, Methodology); 3.10 still to build |
 | 4 · Polish + README | ⏳ Not started |
 
 Defaults used for the open questions in design-spec §8, since none were answered at approval:
